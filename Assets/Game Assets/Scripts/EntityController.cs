@@ -3,6 +3,10 @@ using System.Collections;
 
 public class EntityController : MonoBehaviour
 {
+    private CarHorn carHornScript;
+
+    public bool canHonk;
+
     // variables for moving, rotation, and moving to player speed
     public float moveSpeed;
     public float moveToPlayerSpeed;
@@ -45,12 +49,15 @@ public class EntityController : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
+
+        carHornScript = GameObject.Find("Car Front Piece").GetComponent<CarHorn>();
     }
 
     void Update()
     {
         EntityMovement();
         lookingAtPlayer();
+        runningAwayFromPlayer();
     }
 
    
@@ -150,6 +157,7 @@ public class EntityController : MonoBehaviour
         if (isTriggered) // - Chuck: if the player takes ANY photo while it's spawned in
         {
             isLookingAtPlayer = true;
+            canHonk = true;
             gameObject.name = "DeerMan_Real_Attacking";
         }
         if (isLookingAtPlayer)
@@ -162,9 +170,22 @@ public class EntityController : MonoBehaviour
 
             // moves the entity towards the player
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveToPlayerSpeed * Time.deltaTime);
+            if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
+            {
+                canHonk = false;
+            }
+        }
+    }
 
-       
-       
+    void runningAwayFromPlayer()
+    {
+        if(canHonk)
+        {
+            if(carHornScript.isHonking)
+            {
+                isLookingAtPlayer = false;
+                isTriggered = false;
+            }
         }
     }
 
