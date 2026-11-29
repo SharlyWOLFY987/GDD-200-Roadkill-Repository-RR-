@@ -121,7 +121,7 @@ public class BlogPostClass : MonoBehaviour
             for(int i = likes; i < maxEngagement; i++)
             {
                 //Debug.Log("Accuracy is correct!");
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 5.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 //Debug.Log("Added likes successfully!");
                 likes++;
                 gameManager.totalLikes++;
@@ -132,7 +132,7 @@ public class BlogPostClass : MonoBehaviour
             for(int i = dislikes; i < maxEngagement; i++)
             {
                 //Debug.Log("This is not correct (good thing)!");
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 5.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 //Debug.Log("You've been disliked.");
                 dislikes++;
                 gameManager.totalDislikes++;
@@ -140,9 +140,9 @@ public class BlogPostClass : MonoBehaviour
             }
         }else if(accuracy == "roadkill")
         {
-            for(int i = likes; i < maxEngagement; i++) 
+            for(int i = likes; i < maxEngagement/2; i++) // max engagement divided by 2 because for some reason the likes become double the max engagement
             {
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 2.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 likes++;
                 gameManager.totalLikes++;
             }
