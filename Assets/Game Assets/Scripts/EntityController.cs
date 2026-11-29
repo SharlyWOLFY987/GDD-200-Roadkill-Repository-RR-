@@ -130,6 +130,15 @@ public class EntityController : MonoBehaviour
                 }
             }
 
+            Vector3 lookDirection = lookPlayer.position - transform.position;
+
+            // checks if the direction is not zero
+            if (lookDirection != Vector3.zero)
+            {
+                // calculates the roatation of the entity and the player.
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
+            }
+
         }
     }
 
@@ -154,16 +163,8 @@ public class EntityController : MonoBehaviour
             // moves the entity towards the player
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveToPlayerSpeed * Time.deltaTime);
 
-        
-            //calculates the direction between the current position and the position of the player.
-            Vector3 lookDirection = lookPlayer.position - transform.position;
-
-            // checks if the direction is not zero
-            if (lookDirection != Vector3.zero)
-            {
-                // calculates the roatation of the entity and the player.
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
-            }
+       
+       
         }
     }
 
