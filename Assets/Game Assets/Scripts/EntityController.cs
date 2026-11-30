@@ -23,10 +23,6 @@ public class EntityController : MonoBehaviour
     public Transform locationTwo;
     public Transform locationThree;
 
-    // all the transforms where the player will be rotating
-    public Transform locationOneBody;
-    public Transform locationTwoBody;
-    public Transform locationThreeBody;
 
     public bool isMoving;
     public bool moveToLocationOne;
@@ -72,8 +68,6 @@ public class EntityController : MonoBehaviour
                 //checks if player is moving to the location one
                 if (moveToLocationOne == true)
                 {
-                   
-
                     //moving mechanics
                     transform.position = Vector3.MoveTowards(transform.position, locationOne.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationOne.position) < 0.1f)
@@ -86,10 +80,6 @@ public class EntityController : MonoBehaviour
 
                 if (moveToLocationTwo == true)
                 {
-                    Vector3 locationTwoDirection = locationTwoBody.position - transform.position;
-
-            
-
                     transform.position = Vector3.MoveTowards(transform.position, locationTwo.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationTwo.position) < 0.1f)
                     {
@@ -100,11 +90,7 @@ public class EntityController : MonoBehaviour
                 }
 
                 if (moveToLocationThree == true)
-                {
-                    Vector3 locationThreeDirection = locationThreeBody.position - transform.position;
-
-                   
-
+                {                   
                     transform.position = Vector3.MoveTowards(transform.position, locationThree.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
                     {
