@@ -39,6 +39,10 @@ public class GameManager : MonoBehaviour
     public Sprite leftDamageLevel2;
     public Sprite rightDamageLevel1;
     public Sprite rightDamageLevel2;
+    [Header("Snow particles")]
+    public GameObject normalSnow;
+    public GameObject mediumSnow;
+    public GameObject intenseSnow;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -82,7 +86,10 @@ public class GameManager : MonoBehaviour
     {
         credBarReference.SetCredibility(50+((totalLikes-totalDislikes)*credibilityMultiplier));
         credibility = credBarReference.GetComponent<Slider>().value; // sets credibility to the value of the slider for this and other scripts to use
-        
+        if(credibility > maxCredibility)
+        {
+            ChangeMaxCredibility(); // updates maximum credibility when you prove cryptids        
+        }
         //----------------------------- entity spawning -------------------------------------------
         if(roadsideWoodsPhotosTaken % 3 == 0 && roadsideWoodsPhotosTaken > 0 && entSpawned == false) // if photos taken is a multiple of 3
         {
