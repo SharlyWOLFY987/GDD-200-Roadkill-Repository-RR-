@@ -67,8 +67,10 @@ public class BlogPostClass : MonoBehaviour
         //gets the name of the entity in the selected image
         String[] parts = evidencePhoto.name.Split('_');
         String entityInPhoto = parts[0].Replace(" ", "");
-        String cryptidProven = parts[1].Replace(" ", ""); // this should say "real" or "cryptid" or something
+        String cryptidProven = parts[1].Replace(" ", ""); // this should say "Real" if it's the actual cryptid being captured
+        //Debug.Log("Cryptid Proven: " + cryptidProven); //outputs "Real" if the name of the cryptid GameObject works
         entityInPhoto = entityInPhoto +"\n"; // adds new line to ensure correct comparison
+        //Debug.Log(entityInPhoto);
         String postTagForComparison = thisCryptidTag.Replace(" ", ""); // for some reason this is getting the tag with a new line, hence the +\n above
         //Debug.Log(entityInPhoto);
         //sDebug.Log(postTagForComparison);
@@ -81,6 +83,18 @@ public class BlogPostClass : MonoBehaviour
         }
         else if(String.Equals(entityInPhoto, postTagForComparison, StringComparison.Ordinal))
         {
+            if(String.Equals(cryptidProven, "Real") && entityInPhoto == "DeerMan\n")
+            {
+                gameManager.theDeerManProven = true;
+                maxEngagement += 20;
+                Debug.Log("You proved Deer Man!");
+            }
+            if(String.Equals(cryptidProven, "Real", StringComparison.Ordinal) && String.Equals(entityInPhoto, "TheEnt\n", StringComparison.Ordinal))
+            {
+                gameManager.theEntProven = true;
+                maxEngagement += 20;
+                Debug.Log("You proved The Ent!");
+            }
             //Debug.Log("Post is correctly tagged!");
             postComment.ShowComment(true, entityInPhoto); // - Alana
             StartCoroutine(EvaluatePostAccuracy("correct"));
@@ -107,7 +121,7 @@ public class BlogPostClass : MonoBehaviour
             for(int i = likes; i < maxEngagement; i++)
             {
                 //Debug.Log("Accuracy is correct!");
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 5.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 //Debug.Log("Added likes successfully!");
                 likes++;
                 gameManager.totalLikes++;
@@ -118,7 +132,7 @@ public class BlogPostClass : MonoBehaviour
             for(int i = dislikes; i < maxEngagement; i++)
             {
                 //Debug.Log("This is not correct (good thing)!");
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 5.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 //Debug.Log("You've been disliked.");
                 dislikes++;
                 gameManager.totalDislikes++;
@@ -126,9 +140,9 @@ public class BlogPostClass : MonoBehaviour
             }
         }else if(accuracy == "roadkill")
         {
-            for(int i = likes; i < maxEngagement; i++) 
+            for(int i = likes; i < maxEngagement/2; i++) // max engagement divided by 2 because for some reason the likes become double the max engagement
             {
-                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 2.0f));
+                yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 likes++;
                 gameManager.totalLikes++;
             }

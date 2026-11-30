@@ -42,15 +42,6 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Background Main Menu
-    uniqueID: 3723436843
-    locked: 0
-  - name: Buttons Main Menu
-    uniqueID: 1189704291
-    locked: 0
-  - name: Red Particles
-    uniqueID: 2784467441
-    locked: 0
   - name: SNOW
     uniqueID: 2254588563
     locked: 0

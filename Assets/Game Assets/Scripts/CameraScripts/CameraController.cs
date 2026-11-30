@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
+    public GameObject rearCamera;
 
 
     //art for the camera UI
@@ -45,6 +46,11 @@ public class CameraController : MonoBehaviour
     public bool isTurning;
     public float lookingHorizontalAngle;
 
+    // checks if player has looked in the rear
+    public bool hasSeenRear = false;
+
+    // checks if player is going to go back to center
+    public bool goingBackToCenter;
 
     // checks if player is using the input to looking at rear
     public bool rearInput;
@@ -153,6 +159,21 @@ public class CameraController : MonoBehaviour
                 }
             }
       
+
+
+            // moves up or down if the horizontal angle is less than 0.1 (basically in the middle)
+            if (Mathf.Abs(horizontalAngle) < 0.1f)
+            {
+                if (Keyboard.current.sKey.wasPressedThisFrame && rearInput == false)
+                {
+                    hasSeenRear = true;
+                }
+                if (Keyboard.current.sKey.wasPressedThisFrame && rearInput == true)
+                {
+                    goingBackToCenter = true;
+                }
+
+            }
         }
 
 
@@ -160,6 +181,7 @@ public class CameraController : MonoBehaviour
         lookingLeftFunction();
         lookingRightFunction();
         LaptopFunction();
+        RearCameraFunction();
         FreeLook();
     }
 
@@ -230,7 +252,39 @@ public class CameraController : MonoBehaviour
   
 
 
-    
+    void RearCameraFunction()
+    {
+
+        // checks if the player has clicked s and if it did it rotates the camera to the rear
+        if (hasSeenRear == true)
+        {
+            verticalAngle = Mathf.MoveTowards(verticalAngle, -18f, rotationSpeed * Time.deltaTime);
+            transform.localRotation = Quaternion.Euler(verticalAngle, 0f, 0f);
+
+            if (verticalAngle == -18f)
+            {
+                rearCamera.SetActive(true);
+                hasSeenRear = false;
+                rearInput = true;
+            }
+
+        }
+
+        //checks if the player has clicked s while its looking at rear and if it is then it rotates back to the center.
+        if (goingBackToCenter == true)
+        {
+            rearCamera.SetActive(false);
+            verticalAngle = Mathf.MoveTowards(verticalAngle, 0f, rotationSpeed * Time.deltaTime);
+            transform.localRotation = Quaternion.Euler(verticalAngle, 0f, 0f);
+            if (verticalAngle == 0f)
+            {
+
+                goingBackToCenter = false;
+                rearInput = false;
+            }
+
+        }
+    }
 
     public void LaptopFunction()
     {
