@@ -79,13 +79,7 @@ public class EntityController : MonoBehaviour
                 //checks if player is moving to the location one
                 if (moveToLocationOne == true)
                 {
-                    //rotation mechanics
-                    Vector3 locationOneDirection = locationOneBody.position - transform.position;
-                    if (locationOneDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationOneDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
+                   
 
                     //moving mechanics
                     transform.position = Vector3.MoveTowards(transform.position, locationOne.position, moveSpeed * Time.deltaTime);
@@ -101,11 +95,7 @@ public class EntityController : MonoBehaviour
                 {
                     Vector3 locationTwoDirection = locationTwoBody.position - transform.position;
 
-                    if (locationTwoDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationTwoDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
+            
 
                     transform.position = Vector3.MoveTowards(transform.position, locationTwo.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationTwo.position) < 0.1f)
@@ -120,11 +110,7 @@ public class EntityController : MonoBehaviour
                 {
                     Vector3 locationThreeDirection = locationThreeBody.position - transform.position;
 
-                    if (locationThreeDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationThreeDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
+                   
 
                     transform.position = Vector3.MoveTowards(transform.position, locationThree.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
