@@ -14,14 +14,12 @@ public class GameManager : MonoBehaviour
     public CredibilityBar credBarReference;
     public int totalLikes;
     public int totalDislikes;
-    public float maxCredibility; // set this to 90 in the inspector
     public float credibility;
     public float credibilityMultiplier;
     public NavigationController navigationController; //reference to location transition
 
     [Header("Cryptid-related")]
     public GameObject DeerMan;
-    public GameObject TheEnt;
     public bool theEntProven;
     public bool theDeerManProven; 
     public int tunnelEntrancePhotosTaken; // responsible for spawning deer man
@@ -74,18 +72,6 @@ public class GameManager : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(5.0f, 20.0f));
             light.intensity = Random.Range(5.0f, 20.0f);
     }
-    public void ChangeMaxCredibility()
-    {
-        credibility = maxCredibility;
-        if (theDeerManProven)
-        {
-            maxCredibility += 5.0f;
-        }
-        if (theEntProven)
-        {
-            maxCredibility += 5.0f;
-        }
-    }
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -100,13 +86,12 @@ public class GameManager : MonoBehaviour
         //----------------------------- entity spawning -------------------------------------------
         if(roadsideWoodsPhotosTaken % 3 == 0 && roadsideWoodsPhotosTaken > 0 && entSpawned == false) // if photos taken is a multiple of 3
         {
-            //spawns the Ent
-            //Debug.Log("The Ent has spawned.");
-            TheEnt.GetComponent<EntBehavior>().SpawnEnt();
+            //instnatiate the ent
+            Debug.Log("The Ent has spawned.");
             entSpawned = true;
         }
         if(tunnelEntrancePhotosTaken % 3 == 0 && tunnelEntrancePhotosTaken > 0 && deerManSpawned == false){ // same as above for deer man
-            //spawns the deer man
+            //instantiate the deer man
             Debug.Log("The Deer Man has spawned.");
             deerManSpawned = true;
             DeerMan.SetActive(true); // spawns the deer man
@@ -129,7 +114,7 @@ public class GameManager : MonoBehaviour
         }
         
         // win condition!
-        if(credibility > 90 && theDeerManProven && theEntProven)
+        if(credibility > 80 && theDeerManProven && theEntProven)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 4);
         }

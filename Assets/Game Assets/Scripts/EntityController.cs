@@ -3,10 +3,6 @@ using System.Collections;
 
 public class EntityController : MonoBehaviour
 {
-    private CarHorn carHornScript;
-
-    public bool canHonk;
-
     // variables for moving, rotation, and moving to player speed
     public float moveSpeed;
     public float moveToPlayerSpeed;
@@ -49,15 +45,12 @@ public class EntityController : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
-
-        carHornScript = GameObject.Find("Car Front Piece").GetComponent<CarHorn>();
     }
 
     void Update()
     {
         EntityMovement();
         lookingAtPlayer();
-        runningAwayFromPlayer();
     }
 
    
@@ -123,15 +116,6 @@ public class EntityController : MonoBehaviour
                 }
             }
 
-            Vector3 lookDirection = lookPlayer.position - transform.position;
-
-            // checks if the direction is not zero
-            if (lookDirection != Vector3.zero)
-            {
-                // calculates the roatation of the entity and the player.
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
-            }
-
         }
     }
 
@@ -143,7 +127,6 @@ public class EntityController : MonoBehaviour
         if (isTriggered) // - Chuck: if the player takes ANY photo while it's spawned in
         {
             isLookingAtPlayer = true;
-            canHonk = true;
             gameObject.name = "DeerMan_Real_Attacking";
         }
         if (isLookingAtPlayer)
@@ -156,21 +139,16 @@ public class EntityController : MonoBehaviour
 
             // moves the entity towards the player
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveToPlayerSpeed * Time.deltaTime);
-            if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
-            {
-                canHonk = false;
-            }
-        }
-    }
 
-    void runningAwayFromPlayer()
-    {
-        if(canHonk)
-        {
-            if(carHornScript.isHonking)
+        
+            //calculates the direction between the current position and the position of the player.
+            Vector3 lookDirection = lookPlayer.position - transform.position;
+
+            // checks if the direction is not zero
+            if (lookDirection != Vector3.zero)
             {
-                isLookingAtPlayer = false;
-                isTriggered = false;
+                // calculates the roatation of the entity and the player.
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
             }
         }
     }
