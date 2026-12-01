@@ -144,7 +144,7 @@ public class EntityController : MonoBehaviour
         {
             isLookingAtPlayer = true;
             canHonk = true;
-            gameObject.name = "DeerMan_Real_Attacking";
+            //gameObject.name = "DeerMan_Real_Attacking";
         }
         if (isLookingAtPlayer)
         {
