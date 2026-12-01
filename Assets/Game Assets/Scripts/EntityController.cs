@@ -20,22 +20,19 @@ public class EntityController : MonoBehaviour
 
     public bool isWaiting;
     public bool isLookingAtPlayer;
-    public GameObject entityTest;
 
     // all the transforms where the player will move towards
     public Transform locationOne;
     public Transform locationTwo;
     public Transform locationThree;
+    public Transform despawnLocation;
 
-    // all the transforms where the player will be rotating
-    public Transform locationOneBody;
-    public Transform locationTwoBody;
-    public Transform locationThreeBody;
 
     public bool isMoving;
     public bool moveToLocationOne;
     public bool moveToLocationTwo;
     public bool moveToLocationThree;
+    public bool Despawning;
 
     [Header("Behaviors")]
     public bool isTriggered;
@@ -58,6 +55,7 @@ public class EntityController : MonoBehaviour
         EntityMovement();
         lookingAtPlayer();
         runningAwayFromPlayer();
+        DespawnLocation();
     }
 
    
@@ -79,8 +77,6 @@ public class EntityController : MonoBehaviour
                 //checks if player is moving to the location one
                 if (moveToLocationOne == true)
                 {
-                   
-
                     //moving mechanics
                     transform.position = Vector3.MoveTowards(transform.position, locationOne.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationOne.position) < 0.1f)
@@ -93,10 +89,6 @@ public class EntityController : MonoBehaviour
 
                 if (moveToLocationTwo == true)
                 {
-                    Vector3 locationTwoDirection = locationTwoBody.position - transform.position;
-
-            
-
                     transform.position = Vector3.MoveTowards(transform.position, locationTwo.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationTwo.position) < 0.1f)
                     {
@@ -108,10 +100,6 @@ public class EntityController : MonoBehaviour
 
                 if (moveToLocationThree == true)
                 {
-                    Vector3 locationThreeDirection = locationThreeBody.position - transform.position;
-
-                   
-
                     transform.position = Vector3.MoveTowards(transform.position, locationThree.position, moveSpeed * Time.deltaTime);
                     if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
                     {
@@ -163,6 +151,19 @@ public class EntityController : MonoBehaviour
         }
     }
 
+    // despawn mechanics
+    void DespawnLocation()
+    {
+        if(Despawning)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
+            if(transform.position.x > -520)
+            {
+                gameObject.SetActive(false);
+            }
+        }
+    }
+
     void runningAwayFromPlayer()
     {
         if(canHonk)
@@ -171,6 +172,7 @@ public class EntityController : MonoBehaviour
             {
                 isLookingAtPlayer = false;
                 isTriggered = false;
+                Despawning = true;
             }
         }
     }
