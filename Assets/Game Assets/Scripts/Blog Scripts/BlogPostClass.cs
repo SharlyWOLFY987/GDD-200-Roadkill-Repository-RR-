@@ -55,7 +55,7 @@ public class BlogPostClass : MonoBehaviour
         
         DisplayPost();
 
-        CheckAccuracy();
+        //CheckAccuracy();
     }
     void OnEnable()
     {
@@ -140,7 +140,7 @@ public class BlogPostClass : MonoBehaviour
             }
         }else if(accuracy == "roadkill")
         {
-            for(int i = likes; i < maxEngagement/2; i++) // max engagement divided by 2 because for some reason the likes become double the max engagement
+            for(int i = likes; i < maxEngagement; i++) // max engagement divided by 2 because for some reason the likes become double the max engagement
             {
                 yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 likes++;
