@@ -54,8 +54,9 @@ public class EntBehavior : MonoBehaviour
 
     void Update()
     {
-        EntityMovement();
-        lookingAtPlayer();
+       lookingAtPlayer();
+       EntityMovement();
+        
         if (Nav == null)
         {
             return;
@@ -76,6 +77,11 @@ public class EntBehavior : MonoBehaviour
 
    void EntityMovement()
     {
+            if (isTrigger)
+                return;
+
+            if (!isMoving)
+            return;
 
         // Move to Location 1
         if (moveToLocationOne)
@@ -145,8 +151,12 @@ public class EntBehavior : MonoBehaviour
 
         if (isLookingAtPlayer)
         {
+            Debug.Log("CHASE ACTIVE");
             Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
+
+            Debug.Log("Ent: " + transform.position);
+            Debug.Log("Player: " + targetPosition);
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
@@ -210,8 +220,38 @@ public class EntBehavior : MonoBehaviour
     }
     public IEnumerator Attack()
     {
-        yield return new WaitForSeconds (5f);
+        yield return new WaitForSeconds(5f);
+
         gameManager.carDamage++;
 
+        isTrigger = false;     // stop chasing
+        hasRan = false;        // allow future attacks
+        StartCoroutine(Retreat());
+        // If we would like to DespawnEnt();
+    }
+    IEnumerator Retreat()
+    {
+        float retreatTime = 3f;
+
+        while (retreatTime > 0)
+        {
+            Vector3 directionAway =
+                (transform.position - Player.position).normalized;
+
+            transform.position += directionAway *
+                                  moveToPlayerSpeed *
+                                  Time.deltaTime;
+
+            retreatTime -= Time.deltaTime;
+
+            yield return null;
+        }
+
+        // Resume patrol
+        isMoving = true;
+
+        moveToLocationOne = true;
+        moveToLocationTwo = false;
+        moveToLocationThree = false;
     }
 }
