@@ -80,7 +80,9 @@ public class GameManager : MonoBehaviour
     }
     public void ChangeMaxCredibility()
     {
-        credibility = maxCredibility;
+        //credibility = maxCredibility;
+        credBarReference.SetCredibility(maxCredibility); // only adjusts the slider vaule to the max, NOT changing the actual credibility value
+
         if (theDeerManProven)
         {
             maxCredibility += 5.0f;
