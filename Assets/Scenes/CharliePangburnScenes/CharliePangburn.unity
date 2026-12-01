@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &107397557
 RectTransform:
   m_ObjectHideFlags: 0
@@ -851,7 +851,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &745555054
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1065,8 +1065,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassageOfTime
   _text: {fileID: 745846575}
-  _timeRemaining: 10
-  _decimals: 0
+  _timePassed: 0
+  _gameTimeInMinutes: 15
 --- !u!1 &776386909
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,7 +1136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &876722678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1247,7 +1247,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892ee907313183f4d8af18eb5a275af8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenu
-  demoCameraMovement: {fileID: 0}
+  CameraController: {fileID: 0}
+  sensitivitySlider: {fileID: 0}
 --- !u!1 &899884964
 GameObject:
   m_ObjectHideFlags: 0
@@ -3466,6 +3467,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
   rearCamera: {fileID: 0}
+  cameraArt: {fileID: 0}
+  zoomInFov: 0
+  zoomOutFov: 0
   freeLookCamera: {fileID: 0}
   horizontalRotation: 0
   verticalRotation: 0
@@ -3492,6 +3496,7 @@ MonoBehaviour:
   canReset: 0
   Target: {fileID: 0}
   Original: {fileID: 0}
+  playerLight: {fileID: 0}
 --- !u!114 &2098976296
 MonoBehaviour:
   m_ObjectHideFlags: 0
