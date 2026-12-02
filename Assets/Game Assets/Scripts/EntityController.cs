@@ -57,7 +57,6 @@ public class EntityController : MonoBehaviour
         runningAwayFromPlayer();
         DespawnLocation();
     }
-
    
 
     void OnEnable()
@@ -127,6 +126,7 @@ public class EntityController : MonoBehaviour
         if (isTriggered) // - Chuck: if the player takes ANY photo while it's spawned in
         {
             isLookingAtPlayer = true;
+            isMoving = false;
             canHonk = true;
             //gameObject.name = "DeerMan_Real_Attacking";
         }
@@ -145,6 +145,7 @@ public class EntityController : MonoBehaviour
                 canHonk = false;
                 isLookingAtPlayer = false;
                 StartCoroutine(entityMoveAwayRoutine());
+                return;
             }
         }
     }
@@ -154,8 +155,8 @@ public class EntityController : MonoBehaviour
     {
         if(Despawning)
         {
-            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
-            if(transform.position.x < 45)
+            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveToPlayerSpeed * Time.deltaTime);
+            if(transform.position == despawnLocation.position)
             {
                 gameObject.SetActive(false);
             }
@@ -184,9 +185,10 @@ public class EntityController : MonoBehaviour
 
     IEnumerator entityMoveAwayRoutine()
     {
+        isTriggered = false;
+        canHonk = false;
         yield return new WaitForSeconds(5);
         gameManager.carDamage++;
-        isTriggered = false;
-        isLookingAtPlayer = false;
+        Despawning = true;
     }
 }
