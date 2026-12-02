@@ -157,7 +157,7 @@ public class EntityController : MonoBehaviour
         if(Despawning)
         {
             transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
-            if(transform.position.x > -520)
+            if(transform.position.x < -520)
             {
                 gameObject.SetActive(false);
             }
