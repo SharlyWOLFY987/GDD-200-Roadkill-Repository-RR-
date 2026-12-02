@@ -140,24 +140,35 @@ public class EntBehavior : MonoBehaviour
             }
         }
     }
-    
+
 
     // function for object rotating towards the player
     void lookingAtPlayer()
     {
-        
-
         isLookingAtPlayer = isTrigger;
+        Debug.Log("Looking at player");
 
         if (isLookingAtPlayer)
         {
-            Debug.Log("CHASE ACTIVE");
+
             Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
 
-            Debug.Log("Ent: " + transform.position);
-            Debug.Log("Player: " + targetPosition);
+            // Rotate towards player
+            Vector3 direction = targetPosition - transform.position;
 
+            if (direction != Vector3.zero)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    targetRotation,
+                    lookRotationSpeed * Time.deltaTime
+                );
+                Debug.Log(transform.eulerAngles);
+            }
+            // Move towards player
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 targetPosition,
@@ -171,9 +182,8 @@ public class EntBehavior : MonoBehaviour
             }
         }
     }
-
-    // checks if entity has entered a collider
-    void OnTriggerEnter(Collider other)
+        // checks if entity has entered a collider
+        void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("PlayerCollide"))
         {
@@ -237,6 +247,8 @@ public class EntBehavior : MonoBehaviour
         {
             Vector3 directionAway =
                 (transform.position - Player.position).normalized;
+            directionAway.y = 0f;
+            directionAway.Normalize();
 
             transform.position += directionAway *
                                   moveToPlayerSpeed *
