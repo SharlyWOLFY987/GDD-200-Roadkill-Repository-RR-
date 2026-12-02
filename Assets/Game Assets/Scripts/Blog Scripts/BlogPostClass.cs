@@ -80,6 +80,7 @@ public class BlogPostClass : MonoBehaviour
             //Debug.Log("Roadkill time!");
             //maxEngagement/=2; // testing line
             StartCoroutine(EvaluatePostAccuracy("roadkill"));
+            postComment.ShowComment(true, entityInPhoto); // - Alana
         }
         else if(String.Equals(entityInPhoto, postTagForComparison, StringComparison.Ordinal))
         {
@@ -125,6 +126,12 @@ public class BlogPostClass : MonoBehaviour
                 //Debug.Log("Added likes successfully!");
                 likes++;
                 gameManager.totalLikes++;
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    dislikes++;
+                    gameManager.totalDislikes++;
+                }
                 //postComments.Add("Positive comment");
             }
         }else if(accuracy == "incorrect") // if the tags are not correct
@@ -137,6 +144,12 @@ public class BlogPostClass : MonoBehaviour
                 dislikes++;
                 gameManager.totalDislikes++;
                 //postComments.Add("Negative comment");
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    likes++;
+                    gameManager.totalLikes++;
+                }
             }
         }else if(accuracy == "roadkill")
         {
@@ -145,6 +158,12 @@ public class BlogPostClass : MonoBehaviour
                 yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 likes++;
                 gameManager.totalLikes++;
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    dislikes++;
+                    gameManager.totalDislikes++;
+                }
             }
         }
     }
