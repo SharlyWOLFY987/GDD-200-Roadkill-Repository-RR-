@@ -68,9 +68,7 @@ public class EntityController : MonoBehaviour
 
     void EntityMovement()
     {
-        // checks if a player is looking towards a player
-        if (isLookingAtPlayer == false)
-        {
+
             // checks if the player is moving
             if (isMoving == true)
             {
@@ -119,8 +117,6 @@ public class EntityController : MonoBehaviour
                 // calculates the roatation of the entity and the player.
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
             }
-
-        }
     }
 
 
@@ -147,6 +143,8 @@ public class EntityController : MonoBehaviour
             if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
             {
                 canHonk = false;
+                isLookingAtPlayer = false;
+                StartCoroutine(entityMoveAwayRoutine());
             }
         }
     }
@@ -157,7 +155,7 @@ public class EntityController : MonoBehaviour
         if(Despawning)
         {
             transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
-            if(transform.position.x < 80)
+            if(transform.position.x < 45)
             {
                 gameObject.SetActive(false);
             }
@@ -176,18 +174,6 @@ public class EntityController : MonoBehaviour
             }
         }
     }
-
-    
-    // checks if entity has entered a collider
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("PlayerCollide"))
-        {
-            StartCoroutine(entityMoveAwayRoutine());
-   
-        }
-    }
-    
 
     IEnumerator moveRoutine()
     {
