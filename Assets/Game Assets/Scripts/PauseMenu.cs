@@ -29,7 +29,7 @@ public class PauseMenu : MonoBehaviour
     {
         pauseMenuUI.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.visible = true;
         Time.timeScale = 1.0f;
         GameIsPaused = false;
     }

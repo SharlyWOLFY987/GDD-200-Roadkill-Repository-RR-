@@ -41,6 +41,10 @@ public class GameManager : MonoBehaviour
     public Sprite leftDamageLevel2;
     public Sprite rightDamageLevel1;
     public Sprite rightDamageLevel2;
+    [Header("Snow particles")]
+    public GameObject normalSnow;
+    public GameObject mediumSnow;
+    public GameObject intenseSnow;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -76,7 +80,9 @@ public class GameManager : MonoBehaviour
     }
     public void ChangeMaxCredibility()
     {
-        credibility = maxCredibility;
+        //credibility = maxCredibility;
+        credBarReference.SetCredibility(maxCredibility); // only adjusts the slider vaule to the max, NOT changing the actual credibility value
+
         if (theDeerManProven)
         {
             maxCredibility += 5.0f;
@@ -96,7 +102,10 @@ public class GameManager : MonoBehaviour
     {
         credBarReference.SetCredibility(50+((totalLikes-totalDislikes)*credibilityMultiplier));
         credibility = credBarReference.GetComponent<Slider>().value; // sets credibility to the value of the slider for this and other scripts to use
-        
+        if(credibility > maxCredibility)
+        {
+            ChangeMaxCredibility(); // updates maximum credibility when you prove cryptids        
+        }
         //----------------------------- entity spawning -------------------------------------------
         if(roadsideWoodsPhotosTaken % 3 == 0 && roadsideWoodsPhotosTaken > 0 && entSpawned == false) // if photos taken is a multiple of 3
         {
@@ -107,7 +116,7 @@ public class GameManager : MonoBehaviour
         }
         if(tunnelEntrancePhotosTaken % 3 == 0 && tunnelEntrancePhotosTaken > 0 && deerManSpawned == false){ // same as above for deer man
             //spawns the deer man
-            Debug.Log("The Deer Man has spawned.");
+            //Debug.Log("The Deer Man has spawned.");
             deerManSpawned = true;
             DeerMan.SetActive(true); // spawns the deer man
         }

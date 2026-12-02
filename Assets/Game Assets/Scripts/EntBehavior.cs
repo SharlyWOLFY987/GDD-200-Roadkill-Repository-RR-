@@ -54,8 +54,9 @@ public class EntBehavior : MonoBehaviour
 
     void Update()
     {
-        EntityMovement();
-        lookingAtPlayer();
+       lookingAtPlayer();
+       EntityMovement();
+        
         if (Nav == null)
         {
             return;
@@ -74,119 +75,115 @@ public class EntBehavior : MonoBehaviour
     }
 
 
-
-    void EntityMovement()
+   void EntityMovement()
     {
-        // checks if a player is looking towards a player
-        if (isLookingAtPlayer == false)
+            if (isTrigger)
+                return;
+
+            if (!isMoving)
+            return;
+
+        // Move to Location 1
+        if (moveToLocationOne)
         {
-            // checks if the player is moving
-            if (isMoving == true)
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                locationOne.position,
+                moveSpeed * Time.deltaTime
+            );
+
+            if (Vector3.Distance(transform.position, locationOne.position) < 0.1f)
             {
-                //checks if player is moving to the location one
-                if (moveToLocationOne == true)
-                {
-                    //rotation mechanics
-                    Vector3 locationOneDirection = locationOneBody.position - transform.position;
-                    if (locationOneDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationOneDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
+                StartCoroutine(moveRoutine());
 
-                    //moving mechanics
-                    transform.position = Vector3.MoveTowards(transform.position, locationOne.position, moveSpeed * Time.deltaTime);
-                    if (Vector3.Distance(transform.position, locationOne.position) < 0.1f)
-                    {
-                        StartCoroutine(moveRoutine());
-                        moveToLocationOne = false;
-                        moveToLocationTwo = true;
-                    }
-                }
-
-                if (moveToLocationTwo == true)
-                {
-                    Vector3 locationTwoDirection = locationTwoBody.position - transform.position;
-
-                    if (locationTwoDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationTwoDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
-
-                    transform.position = Vector3.MoveTowards(transform.position, locationTwo.position, moveSpeed * Time.deltaTime);
-                    if (Vector3.Distance(transform.position, locationTwo.position) < 0.1f)
-                    {
-                        StartCoroutine(moveRoutine());
-                        moveToLocationThree = true;
-                        moveToLocationTwo = false;
-                    }
-                }
-
-                if (moveToLocationThree == true)
-                {
-                    Vector3 locationThreeDirection = locationThreeBody.position - transform.position;
-
-                    if (locationThreeDirection != Vector3.zero)
-                    {
-                        Quaternion targetRotation = Quaternion.LookRotation(locationThreeDirection);
-                        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-                    }
-
-                    transform.position = Vector3.MoveTowards(transform.position, locationThree.position, moveSpeed * Time.deltaTime);
-                    if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
-                    {
-                        StartCoroutine(moveRoutine());
-                        moveToLocationThree = false;
-                        moveToLocationOne = true;
-
-                    }
-                }
+                moveToLocationOne = false;
+                moveToLocationTwo = true;
+                moveToLocationThree = false;
             }
+        }
 
+        // Move to Location 2
+        else if (moveToLocationTwo)
+        {
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                locationTwo.position,
+                moveSpeed * Time.deltaTime
+            );
+
+            if (Vector3.Distance(transform.position, locationTwo.position) < 0.1f)
+            {
+                StartCoroutine(moveRoutine());
+
+                moveToLocationOne = false;
+                moveToLocationTwo = false;
+                moveToLocationThree = true;
+            }
+        }
+
+        // Move to Location 3
+        else if (moveToLocationThree)
+        {
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                locationThree.position,
+                moveSpeed * Time.deltaTime
+            );
+
+            if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
+            {
+                StartCoroutine(moveRoutine());
+
+                moveToLocationOne = true;
+                moveToLocationTwo = false;
+                moveToLocationThree = false;
+            }
         }
     }
-
 
 
     // function for object rotating towards the player
     void lookingAtPlayer()
     {
-        if (isTrigger == true)
-        {
-            isLookingAtPlayer = !isLookingAtPlayer;
-        }
+        isLookingAtPlayer = isTrigger;
+        Debug.Log("Looking at player");
+
         if (isLookingAtPlayer)
         {
-            // creates a vector three and is equal to the player position
-            Vector3 targetPosition = Player.position;
 
-            // setting the targetposition to the entity Y position which is zero
+            Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
 
-            // moves the entity towards the player
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveToPlayerSpeed * Time.deltaTime);
-            //calculates the direction between the current position and the position of the player.
-            Vector3 lookDirection = lookPlayer.position - transform.position;
+            // Rotate towards player
+            Vector3 direction = targetPosition - transform.position;
 
-            // checks if the direction is not zero
-            if (lookDirection != Vector3.zero)
+            if (direction != Vector3.zero)
             {
-                // calculates the roatation of the entity and the player.
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
+                Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    targetRotation,
+                    lookRotationSpeed * Time.deltaTime
+                );
+                Debug.Log(transform.eulerAngles);
             }
-            if (!hasRan )
-            {
-                // Code to run only once
-                StartCoroutine(Attack());
+            // Move towards player
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                targetPosition,
+                moveToPlayerSpeed * Time.deltaTime
+            );
 
-                hasRan = true; // Mark as run so it won't run again
+            if (!hasRan)
+            {
+                StartCoroutine(Attack());
+                hasRan = true;
             }
         }
     }
-
-    // checks if entity has entered a collider
-    void OnTriggerEnter(Collider other)
+        // checks if entity has entered a collider
+        void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("PlayerCollide"))
         {
@@ -233,8 +230,40 @@ public class EntBehavior : MonoBehaviour
     }
     public IEnumerator Attack()
     {
-        yield return new WaitForSeconds (5f);
+        yield return new WaitForSeconds(5f);
+
         gameManager.carDamage++;
 
+        isTrigger = false;     // stop chasing
+        hasRan = false;        // allow future attacks
+        StartCoroutine(Retreat());
+        // If we would like to DespawnEnt();
+    }
+    IEnumerator Retreat()
+    {
+        float retreatTime = 3f;
+
+        while (retreatTime > 0)
+        {
+            Vector3 directionAway =
+                (transform.position - Player.position).normalized;
+            directionAway.y = 0f;
+            directionAway.Normalize();
+
+            transform.position += directionAway *
+                                  moveToPlayerSpeed *
+                                  Time.deltaTime;
+
+            retreatTime -= Time.deltaTime;
+
+            yield return null;
+        }
+
+        // Resume patrol
+        isMoving = true;
+
+        moveToLocationOne = true;
+        moveToLocationTwo = false;
+        moveToLocationThree = false;
     }
 }
