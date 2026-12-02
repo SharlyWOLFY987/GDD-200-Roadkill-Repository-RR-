@@ -44,7 +44,7 @@ public class BlogPostClass : MonoBehaviour
         // title and tags 
         thisPostTitle = createBlogPost.cryptidTag + " evidence!"; // sets the title to the tag
         thisCryptidTag = createBlogPost.cryptidTag;
-        Debug.Log("Cryptid tag from CreateBlogPost: [" + thisCryptidTag + "]");
+        //Debug.Log("Cryptid tag from CreateBlogPost: [" + thisCryptidTag + "]");
 
         //photo
         evidencePhoto = createBlogPost.postImage;
@@ -88,13 +88,13 @@ public class BlogPostClass : MonoBehaviour
             {
                 gameManager.theDeerManProven = true;
                 maxEngagement += 20;
-                Debug.Log("You proved Deer Man!");
+                //Debug.Log("You proved Deer Man!");
             }
             if(String.Equals(cryptidProven, "Real", StringComparison.Ordinal) && String.Equals(entityInPhoto, "TheEnt\n", StringComparison.Ordinal))
             {
                 gameManager.theEntProven = true;
                 maxEngagement += 20;
-                Debug.Log("You proved The Ent!");
+                //Debug.Log("You proved The Ent!");
             }
             //Debug.Log("Post is correctly tagged!");
             postComment.ShowComment(true, entityInPhoto); // - Alana

@@ -116,7 +116,7 @@ public class GameManager : MonoBehaviour
         }
         if(tunnelEntrancePhotosTaken % 3 == 0 && tunnelEntrancePhotosTaken > 0 && deerManSpawned == false){ // same as above for deer man
             //spawns the deer man
-            Debug.Log("The Deer Man has spawned.");
+            //Debug.Log("The Deer Man has spawned.");
             deerManSpawned = true;
             DeerMan.SetActive(true); // spawns the deer man
         }
