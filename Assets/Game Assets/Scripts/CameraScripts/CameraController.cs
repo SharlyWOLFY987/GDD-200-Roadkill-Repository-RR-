@@ -53,7 +53,9 @@ public class CameraController : MonoBehaviour
     public bool isLookingAtLaptop;
     public bool isNotLookingAtLaptop;
     public bool laptopFunction;
-    
+    public bool lockedCursor;
+
+
     // light toggle
     [Header("light shenanigans")]
     public GameObject playerCameraLight;
@@ -72,18 +74,13 @@ public class CameraController : MonoBehaviour
         freeLookCamera = Camera.main;
         cameraArt.SetActive(false);
         playerCameraLight.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
+        lockedCursor = true;
     }
 
 
 
     void Update()
     {
-
-       
-
-
-
         // moves left or right if the vertical angle is less than 0.1 (basically in the middle)
         if (canUseCamera == false)
         {
@@ -94,11 +91,11 @@ public class CameraController : MonoBehaviour
                 {
                     if (horizontalAngle == 0f)
                     {
-                        if (Keyboard.current.dKey.wasPressedThisFrame)
+                        if (Keyboard.current.dKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
                         {
                             lookingRight = true;
                         }
-                        if (Keyboard.current.aKey.wasPressedThisFrame)
+                        if (Keyboard.current.aKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame)
                         {
                             lookingLeft = true;
                         }
@@ -106,7 +103,7 @@ public class CameraController : MonoBehaviour
 
                     if(horizontalAngle == -lookingHorizontalAngle)
                     {
-                        if (Keyboard.current.dKey.wasPressedThisFrame)
+                        if (Keyboard.current.dKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
                         {
                             lookingRightAgain = true;
                         }
@@ -114,7 +111,7 @@ public class CameraController : MonoBehaviour
                     
                     if(horizontalAngle == lookingHorizontalAngle)
                     {
-                        if(Keyboard.current.aKey.wasPressedThisFrame)
+                        if(Keyboard.current.aKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame)
                         {
                             lookingLeftAgain = true;
                         }
@@ -122,19 +119,22 @@ public class CameraController : MonoBehaviour
 
                     if(horizontalAngle == 30f)
                     {
-                        if (Keyboard.current.dKey.wasPressedThisFrame)
+                        if (Keyboard.current.dKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
                         {
                             lookingRight = true;
                         }
 
-                        if (Keyboard.current.aKey.wasPressedThisFrame)
+                        if (Keyboard.current.aKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame)
                         {
                             lookingLeftAgain = true;
                         }
                     }
                 }
                     
-                 
+                if(lockedCursor)
+                {
+                    Cursor.lockState = CursorLockMode.Locked;
+                }
 
 
                 if (isMoving == false)
@@ -240,6 +240,7 @@ public class CameraController : MonoBehaviour
             horizontalAngle = Mathf.MoveTowards(horizontalAngle, 30f, laptopRotationSpeed * Time.deltaTime);
             if (transform.position == Target.position && horizontalAngle == 30f)
             {
+                lockedCursor = false;
                 isTurning = false;
                 isLookingAtLaptop = false;
                 laptopFunction = true;
