@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8515364961401114230}
   - component: {fileID: 622260552236424810}
-  - component: {fileID: 8525159769578844069}
   - component: {fileID: 1369699854253641976}
   m_Layer: 6
   m_Name: Roadkill_BloodySpeedLimitSign
@@ -93,59 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &8525159769578844069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5085963661518871742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
-  m_ShadowGroup: 0
-  m_Priority: 0
-  m_ComponentVersion: 5
-  m_HasRenderer: 1
-  m_UseRendererSilhouette: 1
-  m_CastsShadows: 1
-  m_SelfShadows: 0
-  m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 00000000934a6286bfe1fb274f97393563c2539221274975137616313b9087e8bde1ec9d0970dbc063fcda80
-  m_ShapePath:
-  - {x: -5.002411, y: -15, z: 0}
-  - {x: -5.002411, y: 14.999998, z: 0}
-  - {x: 5.0024414, y: 14.999998, z: 0}
-  - {x: 5.0024414, y: -15, z: 0}
-  m_ShapePathHash: 0
-  m_InstanceId: 0
-  m_ShadowShape2DComponent: {fileID: 622260552236424810}
-  m_ShadowShape2DProvider:
-    rid: 6607525609685385288
-  m_ShadowCastingSource: 2
-  m_ShadowMesh:
-    m_Mesh: {fileID: 0}
-    m_LocalBounds:
-      m_Center: {x: -0.13183594, y: 0, z: 0}
-      m_Extent: {x: 3.7624054, y: 14.800003, z: 0}
-    m_EdgeProcessing: 1
-    m_TrimEdge: 0.2
-    m_FlipX: 0
-    m_FlipY: 0
-    m_InitialTrim: 0
-  m_CastingOption: 1
-  m_PreviousTrimEdge: 0.2
-  m_PreviousEdgeProcessing: 1
-  m_PreviousShadowCastingSource: 2
-  m_PreviousShadowShape2DSource: {fileID: 622260552236424810}
-  references:
-    version: 2
-    RefIds:
-    - rid: 6607525609685385288
-      type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data: 
 --- !u!65 &1369699854253641976
 BoxCollider:
   m_ObjectHideFlags: 0
