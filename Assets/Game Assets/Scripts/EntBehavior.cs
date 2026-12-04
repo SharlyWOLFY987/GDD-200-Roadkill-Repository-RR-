@@ -56,6 +56,7 @@ public class EntBehavior : MonoBehaviour
     {
        lookingAtPlayer();
        EntityMovement();
+       FacePlayer();
         
         if (Nav == null)
         {
@@ -154,6 +155,25 @@ public class EntBehavior : MonoBehaviour
             Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
 
+            // Move towards player
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                targetPosition,
+                moveToPlayerSpeed * Time.deltaTime
+            );
+
+            if (!hasRan)
+            {
+                StartCoroutine(Attack());
+                hasRan = true;
+            }
+        }
+    }
+
+    void FacePlayer()
+    {
+            Vector3 targetPosition = Player.position;
+            targetPosition.y = transform.position.y;
             // Rotate towards player
             Vector3 direction = targetPosition - transform.position;
 
@@ -168,19 +188,6 @@ public class EntBehavior : MonoBehaviour
                 );
                 Debug.Log(transform.eulerAngles);
             }
-            // Move towards player
-            transform.position = Vector3.MoveTowards(
-                transform.position,
-                targetPosition,
-                moveToPlayerSpeed * Time.deltaTime
-            );
-
-            if (!hasRan)
-            {
-                StartCoroutine(Attack());
-                hasRan = true;
-            }
-        }
     }
         // checks if entity has entered a collider
         void OnTriggerEnter(Collider other)

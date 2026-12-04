@@ -44,7 +44,7 @@ public class BlogPostClass : MonoBehaviour
         // title and tags 
         thisPostTitle = createBlogPost.cryptidTag + " evidence!"; // sets the title to the tag
         thisCryptidTag = createBlogPost.cryptidTag;
-        Debug.Log("Cryptid tag from CreateBlogPost: [" + thisCryptidTag + "]");
+        //Debug.Log("Cryptid tag from CreateBlogPost: [" + thisCryptidTag + "]");
 
         //photo
         evidencePhoto = createBlogPost.postImage;
@@ -80,6 +80,7 @@ public class BlogPostClass : MonoBehaviour
             //Debug.Log("Roadkill time!");
             //maxEngagement/=2; // testing line
             StartCoroutine(EvaluatePostAccuracy("roadkill"));
+            postComment.ShowComment(true, entityInPhoto); // - Alana
         }
         else if(String.Equals(entityInPhoto, postTagForComparison, StringComparison.Ordinal))
         {
@@ -87,13 +88,13 @@ public class BlogPostClass : MonoBehaviour
             {
                 gameManager.theDeerManProven = true;
                 maxEngagement += 20;
-                Debug.Log("You proved Deer Man!");
+                //Debug.Log("You proved Deer Man!");
             }
             if(String.Equals(cryptidProven, "Real", StringComparison.Ordinal) && String.Equals(entityInPhoto, "TheEnt\n", StringComparison.Ordinal))
             {
                 gameManager.theEntProven = true;
                 maxEngagement += 20;
-                Debug.Log("You proved The Ent!");
+                //Debug.Log("You proved The Ent!");
             }
             //Debug.Log("Post is correctly tagged!");
             postComment.ShowComment(true, entityInPhoto); // - Alana
@@ -125,6 +126,12 @@ public class BlogPostClass : MonoBehaviour
                 //Debug.Log("Added likes successfully!");
                 likes++;
                 gameManager.totalLikes++;
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    dislikes++;
+                    gameManager.totalDislikes++;
+                }
                 //postComments.Add("Positive comment");
             }
         }else if(accuracy == "incorrect") // if the tags are not correct
@@ -137,6 +144,12 @@ public class BlogPostClass : MonoBehaviour
                 dislikes++;
                 gameManager.totalDislikes++;
                 //postComments.Add("Negative comment");
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    likes++;
+                    gameManager.totalLikes++;
+                }
             }
         }else if(accuracy == "roadkill")
         {
@@ -145,6 +158,12 @@ public class BlogPostClass : MonoBehaviour
                 yield return new WaitForSeconds(UnityEngine.Random.Range(1.0f, 3.0f));
                 likes++;
                 gameManager.totalLikes++;
+                if(i%5 == 0)
+                {
+                    yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.0f));
+                    dislikes++;
+                    gameManager.totalDislikes++;
+                }
             }
         }
     }
