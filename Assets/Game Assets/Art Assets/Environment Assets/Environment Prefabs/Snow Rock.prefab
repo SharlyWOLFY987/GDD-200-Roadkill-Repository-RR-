@@ -112,7 +112,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 00000000934a6286bfe1fb2763c253922127497513761631bde1ec9d4f9739350970dbc063fcda800bb44cc75b6bd968
+  m_ApplyToSortingLayers: 00000000934a6286bfe1fb274f97393563c2539221274975137616313b9087e8bde1ec9d357d8b07a3f1bed8d91f325e81eb84500970dbc063fcda80
   m_ShapePath:
   - {x: -5, y: -4.215, z: 0}
   - {x: -5, y: 4.215, z: 0}
