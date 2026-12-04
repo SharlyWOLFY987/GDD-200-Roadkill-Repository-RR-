@@ -1,7 +1,8 @@
-using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.Assemblies;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class EntBehavior : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class EntBehavior : MonoBehaviour
     public float moveToPlayerSpeed;
     public float lookRotationSpeed;
     public float rotationSpeed;
+    public bool isIdle;
+   
     //transform that entity moves towards 
     public Transform Player;
     public bool isTrigger;
@@ -19,6 +22,7 @@ public class EntBehavior : MonoBehaviour
 
     public bool isWaiting;
     public bool isLookingAtPlayer;
+    public bool isAttacking;
     public GameObject entityTest;
 
     // all the transforms where the player will move towards
@@ -44,6 +48,10 @@ public class EntBehavior : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     private bool hasRan;
 
+    //Animation Things
+    [SerializeField] private Animator animator;//change speed with animator.speed = xf
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -57,7 +65,10 @@ public class EntBehavior : MonoBehaviour
        lookingAtPlayer();
        EntityMovement();
        FacePlayer();
-        
+       UpdateAnimations();
+
+       //Debug.Log($"Moving: {isMoving}, Idle: {isIdle}, Attacking: {isAttacking}");
+
         if (Nav == null)
         {
             return;
@@ -155,15 +166,20 @@ public class EntBehavior : MonoBehaviour
             Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
 
-            // Move towards player
-            transform.position = Vector3.MoveTowards(
-                transform.position,
-                targetPosition,
-                moveToPlayerSpeed * Time.deltaTime
-            );
+            float distance = Vector3.Distance(transform.position, targetPosition);
 
-            if (!hasRan)
+            if (distance > 1f)
             {
+                // Keep chasing
+                transform.position = Vector3.MoveTowards(
+                    transform.position,
+                    targetPosition,
+                    moveToPlayerSpeed * Time.deltaTime
+                );
+            }
+            else if (!hasRan)
+            {
+                // Ent has reached the car
                 StartCoroutine(Attack());
                 hasRan = true;
             }
@@ -199,8 +215,10 @@ public class EntBehavior : MonoBehaviour
     }
     IEnumerator moveRoutine()
     {
+        isIdle = true;
         isMoving = false;
         yield return new WaitForSeconds(5);
+        isIdle = false;
         isMoving = true;
     }
     public void DespawnEnt()
@@ -237,7 +255,9 @@ public class EntBehavior : MonoBehaviour
     }
     public IEnumerator Attack()
     {
+        isAttacking = true;
         yield return new WaitForSeconds(5f);
+        isAttacking = false;
 
         gameManager.carDamage++;
 
@@ -272,5 +292,11 @@ public class EntBehavior : MonoBehaviour
         moveToLocationOne = true;
         moveToLocationTwo = false;
         moveToLocationThree = false;
+    }
+    void UpdateAnimations()
+    {
+        animator.SetBool("IsMoving", isMoving);
+        animator.SetBool("IsIdle", isIdle);
+        animator.SetBool("IsAttacking", isAttacking);
     }
 }

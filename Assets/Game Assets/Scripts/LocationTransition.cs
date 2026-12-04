@@ -49,6 +49,10 @@ public class LocationTransition : MonoBehaviour
     [Header("Headlights")]
     public GameObject headlightParent;
 
+    [Header("Loading and unloading locations")]
+    public GameObject RoadsideWoodedArea;
+    public GameObject TunnelEntrance;
+    public GameObject GreatWaterfall;
     private void Start()
     {
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -240,5 +244,23 @@ public class LocationTransition : MonoBehaviour
         }
 
         yield return StartCoroutine(FadeAndTransition());
+    }
+    private void goingToRoad()
+    {
+        RoadsideWoodedArea.SetActive(true);
+        TunnelEntrance.SetActive(false);
+        GreatWaterfall.SetActive(false);
+    }
+    private void goingToTunnel()
+    {
+        RoadsideWoodedArea.SetActive(false);
+        TunnelEntrance.SetActive(true);
+        GreatWaterfall.SetActive(false);
+    }
+    private void goingToWaterfall()
+    {
+        RoadsideWoodedArea.SetActive(false);
+        TunnelEntrance.SetActive(false);
+        GreatWaterfall.SetActive(true);
     }
 }

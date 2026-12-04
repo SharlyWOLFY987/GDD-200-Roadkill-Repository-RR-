@@ -163,19 +163,6 @@ public class EntityController : MonoBehaviour
         }
     }
 
-    // despawn mechanics
-    void DespawnLocation()
-    {
-        if(Despawning)
-        {
-            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
-            if(transform.position.x > -520)
-            {
-                gameObject.SetActive(false);
-            }
-        }
-    }
-
     void runningAwayFromPlayer()
     {
         if(canHonk)
