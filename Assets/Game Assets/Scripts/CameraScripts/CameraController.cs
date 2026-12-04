@@ -133,7 +133,7 @@ public class CameraController : MonoBehaviour
                     
                 if(lockedCursor)
                 {
-                    Cursor.lockState = CursorLockMode.Locked;
+                    //Cursor.lockState = CursorLockMode.Locked; //Chuck, commented this out because it's handled in other scripts and causing a very irritating bug
                 }
 
 

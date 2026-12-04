@@ -99,7 +99,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5565463921363812401}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
   m_Name: 
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 00000000934a6286bfe1fb2763c253922127497513761631bde1ec9d4f9739350970dbc063fcda800bb44cc75b6bd968
+  m_ApplyToSortingLayers: 00000000934a6286bfe1fb274f97393563c2539221274975137616313b9087e8bde1ec9d357d8b07a3f1bed8d91f325e81eb84500970dbc063fcda80
   m_ShapePath:
   - {x: -5, y: -5, z: 0}
   - {x: -5, y: 4.9999995, z: 0}

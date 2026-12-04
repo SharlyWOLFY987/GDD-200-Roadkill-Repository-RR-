@@ -14,7 +14,8 @@ public class DisplayPhotoGalleryInBlog : MonoBehaviour
     public List<Texture> playerPhotoGallery;
     public Texture defaultTexture;
     private List<RawImage> photoSlots; // all avaliable photo slots in the gallery
-    void Start()
+
+    void Awake() //uses awake so it runs all of this even while the object is disabled in the hierarchy
     {
         playerPhotoGallery = GameObject.Find("Main Camera").GetComponent<CameraRecognizeObjects>().photoGalleryList; //assigns the player gallery from the script in our script
         //Debug.Log(GameObject.Find("Main Camera"));
@@ -37,12 +38,16 @@ public class DisplayPhotoGalleryInBlog : MonoBehaviour
     }
     void updatePhotos()
     {
-        for(int i = 0; i < playerPhotoGallery.Count; i++) //playerPhotoGallery.Count is how many photos the player has
+        if(playerPhotoGallery.Count > 0) // only runs if there are photos
         {
-            //Debug.Log("Photo assigned correctly!");
-            photoSlots[i].texture = playerPhotoGallery[i]; //sets each photo slot to a photo from the gallery
-            photoSlots[i].color = new Color(255, 255, 255); //sets color to white so the image looks right
+            for(int i = 0; i < playerPhotoGallery.Count; i++) //playerPhotoGallery.Count is how many photos the player has
+            {
+                //Debug.Log("Photo assigned correctly!");
+                photoSlots[i].texture = playerPhotoGallery[i]; //sets each photo slot to a photo from the gallery
+                photoSlots[i].color = new Color(255, 255, 255); //sets color to white so the image looks right
+            }
         }
+        
         for(int i = playerPhotoGallery.Count; i < photoSlots.Count; i++)//this loop is responsible for updating removed photos
         {
             photoSlots[i].texture = defaultTexture;
