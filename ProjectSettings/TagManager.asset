@@ -66,6 +66,18 @@ TagManager:
   - name: Evidence
     uniqueID: 2649547197
     locked: 0
+  - name: Woods Ground Level
+    uniqueID: 126582069
+    locked: 0
+  - name: Woods Far Ring
+    uniqueID: 3636392355
+    locked: 0
+  - name: Woods Middle Ring
+    uniqueID: 1580343257
+    locked: 0
+  - name: Woods Close Ring
+    uniqueID: 1350888321
+    locked: 0
   - name: Car
     uniqueID: 3235606537
     locked: 0

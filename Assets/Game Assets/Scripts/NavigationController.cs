@@ -23,14 +23,12 @@ public class NavigationController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        roadsideButton.onClick.AddListener(() => SetDestination(roadside));
-        roadsideButton.onClick.AddListener(() => currentLocation = "roadside");
+        roadsideButton.onClick.AddListener(() => Road());
 
-        waterfallButton.onClick.AddListener(() => SetDestination(waterfall));
-        waterfallButton.onClick.AddListener(() => currentLocation = "waterfall");
+        waterfallButton.onClick.AddListener(() => Water());
 
-        tunnelButton.onClick.AddListener(() => SetDestination(tunnel));
-        tunnelButton.onClick.AddListener(() => currentLocation = "tunnel");
+        tunnelButton.onClick.AddListener(() => Tunnels());
+        
     }
 
     // Update is called once per frame
@@ -48,5 +46,21 @@ public class NavigationController : MonoBehaviour
 
         locationTransition.SetTargetLocation(destination);
         locationTransition.StartTransition();
+    }
+    public void Road()
+    {
+        SetDestination(roadside);
+        currentLocation = "roadside";
+
+    }
+    public void Tunnels()
+    {
+        SetDestination(tunnel);
+        currentLocation = "tunnel";
+    }
+    public void Water()
+    {
+        SetDestination(waterfall);
+        currentLocation = "waterfall";
     }
 }

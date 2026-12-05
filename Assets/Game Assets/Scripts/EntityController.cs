@@ -57,7 +57,6 @@ public class EntityController : MonoBehaviour
         runningAwayFromPlayer();
         DespawnLocation();
     }
-
    
 
     void OnEnable()
@@ -68,9 +67,7 @@ public class EntityController : MonoBehaviour
 
     void EntityMovement()
     {
-        // checks if a player is looking towards a player
-        if (isLookingAtPlayer == false)
-        {
+
             // checks if the player is moving
             if (isMoving == true)
             {
@@ -119,8 +116,6 @@ public class EntityController : MonoBehaviour
                 // calculates the roatation of the entity and the player.
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(lookDirection), lookRotationSpeed * Time.deltaTime);
             }
-
-        }
     }
 
 
@@ -131,8 +126,9 @@ public class EntityController : MonoBehaviour
         if (isTriggered) // - Chuck: if the player takes ANY photo while it's spawned in
         {
             isLookingAtPlayer = true;
+            isMoving = false;
             canHonk = true;
-            gameObject.name = "DeerMan_Real_Attacking";
+            //gameObject.name = "DeerMan_Real_Attacking";
         }
         if (isLookingAtPlayer)
         {
@@ -147,6 +143,9 @@ public class EntityController : MonoBehaviour
             if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
             {
                 canHonk = false;
+                isLookingAtPlayer = false;
+                StartCoroutine(entityMoveAwayRoutine());
+                return;
             }
         }
     }
@@ -156,8 +155,8 @@ public class EntityController : MonoBehaviour
     {
         if(Despawning)
         {
-            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveSpeed * Time.deltaTime);
-            if(transform.position.x > -520)
+            transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveToPlayerSpeed * Time.deltaTime);
+            if(transform.position == despawnLocation.position)
             {
                 gameObject.SetActive(false);
             }
@@ -177,18 +176,6 @@ public class EntityController : MonoBehaviour
         }
     }
 
-    
-    // checks if entity has entered a collider
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("PlayerCollide"))
-        {
-            StartCoroutine(entityMoveAwayRoutine());
-   
-        }
-    }
-    
-
     IEnumerator moveRoutine()
     {
         isMoving = false;
@@ -198,9 +185,10 @@ public class EntityController : MonoBehaviour
 
     IEnumerator entityMoveAwayRoutine()
     {
+        isTriggered = false;
+        canHonk = false;
         yield return new WaitForSeconds(5);
         gameManager.carDamage++;
-        isTriggered = false;
-        isLookingAtPlayer = false;
+        Despawning = true;
     }
 }

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1625728542232806167}
   - component: {fileID: 3564121959484132417}
-  - component: {fileID: -4136336082232936810}
+  - component: {fileID: 1254669770806549673}
   m_Layer: 0
   m_Name: Snowy Pine Tree 1
   m_TagString: Untagged
@@ -92,14 +92,14 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &-4136336082232936810
+--- !u!114 &1254669770806549673
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3817957154067429550}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
   m_Name: 
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 00000000934a6286bfe1fb274f97393563c2539221274975137616313b9087e8bde1ec9d0970dbc063fcda80
+  m_ApplyToSortingLayers: 00000000934a6286bfe1fb274f97393563c2539221274975137616313b9087e8bde1ec9d357d8b07a3f1bed8d91f325e81eb84500970dbc063fcda80
   m_ShapePath:
   - {x: -8, y: -6, z: 0}
   - {x: -8, y: 6, z: 0}
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_InstanceId: 0
   m_ShadowShape2DComponent: {fileID: 3564121959484132417}
   m_ShadowShape2DProvider:
-    rid: 6607525603850584134
+    rid: 46764521424158814
   m_ShadowCastingSource: 2
   m_ShadowMesh:
     m_Mesh: {fileID: 0}
@@ -130,7 +130,7 @@ MonoBehaviour:
       m_Center: {x: -2.6868973, y: -1.6073303, z: 0}
       m_Extent: {x: 0.062431335, y: 0.078430176, z: 0}
     m_EdgeProcessing: 1
-    m_TrimEdge: 0.05
+    m_TrimEdge: 2
     m_FlipX: 0
     m_FlipY: 0
     m_InitialTrim: 2
@@ -142,6 +142,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6607525603850584134
+    - rid: 46764521424158814
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
