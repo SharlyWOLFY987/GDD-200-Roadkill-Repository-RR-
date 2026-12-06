@@ -38,7 +38,7 @@ public class AttackScreenShakes : MonoBehaviour
             //screenShake.approachBool = entScript.isAttacking;
             StartCoroutine(screenShake.CryptidApproachShake());
             threatVignetteToggle = true;
-        }else if (!entScript.isApproachingCar)
+        }else if (!entScript.isApproachingCar || entScript.isIdle)
         {
             threatVignetteToggle = false;
         }
