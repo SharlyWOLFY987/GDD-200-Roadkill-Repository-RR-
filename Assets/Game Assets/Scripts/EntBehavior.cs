@@ -40,6 +40,8 @@ public class EntBehavior : MonoBehaviour
     public bool moveToLocationTwo;
     public bool moveToLocationThree;
 
+    public bool isApproachingCar; // Chuck, used to note whether the ent is approaching the car
+
     //Stuff for ent disengaging
     [SerializeField] private NavigationController Nav;
     private bool hasDespawned = false;
@@ -58,6 +60,8 @@ public class EntBehavior : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
+
+        isApproachingCar = false; // used for screen shakes
     }
 
     void Update()
@@ -176,12 +180,14 @@ public class EntBehavior : MonoBehaviour
                     targetPosition,
                     moveToPlayerSpeed * Time.deltaTime
                 );
+                isApproachingCar = true;
             }
             else if (!hasRan)
             {
                 // Ent has reached the car
                 StartCoroutine(Attack());
                 hasRan = true;
+                isApproachingCar = false; // Chuck - the cryptid is no longer chasing the car
             }
         }
     }
@@ -223,6 +229,7 @@ public class EntBehavior : MonoBehaviour
     }
     public void DespawnEnt()
     {
+        gameManager.entSpawned = false; // Chuck, lets the game manager know that the ent has despawned
         entityTest.SetActive(false);
 
         // Reset behavior

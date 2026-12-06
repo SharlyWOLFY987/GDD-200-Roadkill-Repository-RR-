@@ -43,12 +43,17 @@ public class CarHorn : MonoBehaviour
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 HonkHorn();
+                //transform.position = originalPosition; // this line for whatever reason causes the camera to teleport out of the laptop instead of move smoothly
             }
             if (Keyboard.current.spaceKey.wasReleasedThisFrame)
             {
                 leftLight2D.intensity -= headlightBrightnessDifference;
                 rightLight2D.intensity -= headlightBrightnessDifference;
                 screenShake.start = false;
+            }
+            if (!isHonking) // only activates while in the if statement, preventing the camera from being locked into place all the time
+            {
+                transform.position = originalPosition;
             }
         }
 
@@ -57,6 +62,8 @@ public class CarHorn : MonoBehaviour
             transform.position = cameraHolder.position;
             screenShake.start = false;
         }
+
+        
         
         //Debug.Log(isHonking);
     }

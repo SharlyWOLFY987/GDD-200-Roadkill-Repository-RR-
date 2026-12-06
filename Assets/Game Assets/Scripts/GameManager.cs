@@ -2,9 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using Unity.VisualScripting;
 using UnityEngine.Rendering.Universal;
 using System.Collections;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
     public Sprite rightDamageLevel2;
     [Header("Snow particles")]
     public GameObject normalSnow;
+    public bool normalSnowActive = true;
     public GameObject mediumSnow;
     public GameObject intenseSnow;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+        normalSnowActive = true;
     }
     public void DamageCar(){
         if(carDamage == 1)
@@ -67,16 +69,12 @@ public class GameManager : MonoBehaviour
             Light2D headlightLightPiece = leftHeadlight.GetComponent<Light2D>();
             StartCoroutine(FlickerHeadlight(headlightLightPiece));
         }
-        if(carDamage == 3)
-        {
-            //
-        }
     }
     IEnumerator FlickerHeadlight(Light2D light)
     {
             light.intensity = 1;
-            yield return new WaitForSeconds(Random.Range(5.0f, 20.0f));
-            light.intensity = Random.Range(5.0f, 20.0f);
+            yield return new WaitForSeconds(UnityEngine.Random.Range(5.0f, 20.0f));
+            light.intensity = UnityEngine.Random.Range(5.0f, 20.0f);
     }
     public void ChangeMaxCredibility()
     {
@@ -92,6 +90,45 @@ public class GameManager : MonoBehaviour
             maxCredibility += 5.0f;
         }
     }
+
+    public void SetActiveSnowParticle(string newActiveSnow)
+    {
+        switch (newActiveSnow)
+        {
+            case "normal":
+                normalSnow.SetActive(true);
+                mediumSnow.SetActive(false);
+                intenseSnow.SetActive(false);
+                normalSnowActive = true; 
+                break;
+            case "medium":
+                normalSnow.SetActive(false);
+                mediumSnow.SetActive(true);
+                intenseSnow.SetActive(false);
+                normalSnowActive = false;
+                break;
+            case "intense":
+                normalSnow.SetActive(false);
+                mediumSnow.SetActive(false);
+                intenseSnow.SetActive(true);
+                normalSnowActive = false;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public IEnumerator IntenseToNormalSnow()
+    {
+        if (!normalSnowActive)
+        {
+            //yield return new WaitForSeconds(2.0f); // for some reason, this wait for seconds lags the game like CRAZY
+            SetActiveSnowParticle("medium");
+            yield return new WaitForSeconds(2.0f);
+            SetActiveSnowParticle("normal");
+        }
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -113,16 +150,31 @@ public class GameManager : MonoBehaviour
             //Debug.Log("The Ent has spawned.");
             TheEnt.GetComponent<EntBehavior>().SpawnEnt();
             entSpawned = true;
+            SetActiveSnowParticle("intense");
         }
         if(tunnelEntrancePhotosTaken % 3 == 0 && tunnelEntrancePhotosTaken > 0 && deerManSpawned == false){ // same as above for deer man
             //spawns the deer man
             //Debug.Log("The Deer Man has spawned.");
             deerManSpawned = true;
+            SetActiveSnowParticle("intense");
             DeerMan.SetActive(true); // spawns the deer man
         }
         if(waterfallPhotosTaken % 3 == 0 && waterfallPhotosTaken > 0){ // same as above
             // spawn nothing, but here just in case
         }
+        //-------------------------------- snow shenanigans ------------------------------------
+        if(!normalSnowActive && !entSpawned && !String.Equals(navigationController.currentLocation, "roadside", StringComparison.Ordinal))
+        {
+            //Debug.Log("the Ent's snow is gone");
+            StartCoroutine(IntenseToNormalSnow());
+        }
+        if(!normalSnowActive && DeerMan.GetComponent<EntityController>().Despawning) // if the deer man isn't spawned in and is currently //&& !deerManSpawned
+        {
+            //Debug.Log("Deer Man's snow is gone");
+            StartCoroutine(IntenseToNormalSnow());
+        }
+
+
         //--------------------------- end conditions ----------------------------------------------
         //credibility end condition
         if(credibility < 20 && createdBlogPosts.Count >= 3)
