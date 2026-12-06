@@ -23,7 +23,7 @@ public class CarHorn : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        originalPosition = transform.position;
+        originalPosition = transform.position; // maybe need to change this to an updating game object instead?
     }
 
     // Update is called once per frame
@@ -53,7 +53,7 @@ public class CarHorn : MonoBehaviour
             }
             if (!isHonking) // only activates while in the if statement, preventing the camera from being locked into place all the time
             {
-                transform.position = originalPosition;
+                //transform.position = originalPosition; // when active, this leaves the camera behind when travelling between locations
             }
         }
 

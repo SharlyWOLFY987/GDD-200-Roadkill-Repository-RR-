@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class ShakeRequestManager : MonoBehaviour
 {
-    /*
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Vector3 targetAxis = new Vector3 (1, 1, 1);
     private readonly List<ShakeRequest> requests = new List<ShakeRequest>();
@@ -99,5 +98,4 @@ public class ShakeRequestManager : MonoBehaviour
     {
         
     }
-    */
 }

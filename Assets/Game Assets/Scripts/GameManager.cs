@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     public int totalDislikes;
     public float maxCredibility; // set this to 90 in the inspector
     public float credibility;
+    public float startingCredibility;
     public float credibilityMultiplier;
     public NavigationController navigationController; //reference to location transition
 
@@ -137,7 +138,7 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        credBarReference.SetCredibility(50+((totalLikes-totalDislikes)*credibilityMultiplier));
+        credBarReference.SetCredibility(startingCredibility+((totalLikes-totalDislikes)*credibilityMultiplier));
         credibility = credBarReference.GetComponent<Slider>().value; // sets credibility to the value of the slider for this and other scripts to use
         if(credibility > maxCredibility)
         {
