@@ -230,6 +230,7 @@ public class EntBehavior : MonoBehaviour
     public void DespawnEnt()
     {
         gameManager.entSpawned = false; // Chuck, lets the game manager know that the ent has despawned
+        isApproachingCar = false; // here because the line to disable the boolean doesn't work while the Ent is disabled
         entityTest.SetActive(false);
 
         // Reset behavior
