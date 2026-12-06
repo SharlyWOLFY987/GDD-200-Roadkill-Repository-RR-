@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
     public bool normalSnowActive = true;
     public GameObject mediumSnow;
     public GameObject intenseSnow;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -169,6 +170,7 @@ public class GameManager : MonoBehaviour
             //Debug.Log("the Ent's snow is gone");
             StartCoroutine(IntenseToNormalSnow());
         }
+
         if(!normalSnowActive && DeerMan.GetComponent<EntityController>().Despawning) // if the deer man isn't spawned in and is currently //&& !deerManSpawned
         {
             //Debug.Log("Deer Man's snow is gone");
