@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShakeRequestManager : MonoBehaviour
 {
+    /*
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Vector3 targetAxis = new Vector3 (1, 1, 1);
+    [SerializeField] private EaseCurve dampingCurve = new EaseCurve(Ease.Type.OutCubic);
     private readonly List<ShakeRequest> requests = new List<ShakeRequest>();
     private Vector3 originalPosition;
 
@@ -21,12 +24,27 @@ public class ShakeRequestManager : MonoBehaviour
         }
     }
 
+      private Vector3 GetOffset()
+    {
+        var peak = requests[0];
+        Vector3 dir = (peak.source - originalPosition).normalized;
+        Vector3 offset = Random.insideUnitSphere + dir;
+        float amp = Ease.OutCubic(1 - peak.progress) * peak.amplitude;
+
+        return new Vector3(
+            offset.x = targetAxis.x * amp,
+            offset.y = targetAxis.y * amp,
+            offset.z = targetAxis.z * amp
+        );
+    }
+
     private IEnumerator ShakeExecutor()
     {
         originalPosition = mainCamera.transform.position;
 
         while(requests.Count > 0)
         {
+            bool cleanup = false;
             foreach(var request in requests)
             {
                 request.remainingTime -= Time.deltaTime; // reduces remaining time based on real time
@@ -47,17 +65,10 @@ public class ShakeRequestManager : MonoBehaviour
             {
                 yield return null;
             }
+
         }
 
         mainCamera.transform.position = originalPosition;
-    }
-
-    private Vector3 GetOffset()
-    {
-        var peak = requests[0];
-        Vector3 dir = (peak.source - originalPosition).normalized;
-        Vector3 offset = Random.insideUnitSphere + dir;
-        float amp = Ease.OutCubic(1 - peak.progress) * peak.amplitude;
     }
 
     public static implicit operator bool(ShakeRequestManager instance) => instance != null; // wish i could tell you
@@ -98,4 +109,5 @@ public class ShakeRequestManager : MonoBehaviour
     {
         
     }
+    */
 }
