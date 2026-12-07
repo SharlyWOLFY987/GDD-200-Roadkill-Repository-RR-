@@ -35,6 +35,7 @@ public class LocationTransition : MonoBehaviour
     [SerializeField] private CameraController cameraMovement;
     [SerializeField] private NewMonoBehaviourScript laptopScript;
     [SerializeField] private PassageOfTime timer;
+    [SerializeField] private NavigationController NavController;
 
     [Header("Time is in seconds")]
     [TextArea(1, 1000)]
@@ -75,7 +76,7 @@ public class LocationTransition : MonoBehaviour
     //Temporarily set as the "K" key. Will be changed when map is created.
     private void Update()
     {
-       
+
     }
     //Used to find why location teleport didn't work
     /*private void Update()
@@ -144,6 +145,20 @@ public class LocationTransition : MonoBehaviour
         //Update Time
         timer._timePassed += addTime;
 
+        //Loading and Unloading Locations
+        if (NavController.currentLocation == "roadside")
+        {
+            goingToRoad();
+
+        }
+        if(NavController.currentLocation == "tunnel")
+        {
+            goingToTunnel();
+        }
+        if(NavController.currentLocation == "waterfall")
+        {
+            goingToWaterfall();
+        }
         // Fade back in
         yield return StartCoroutine(Fade(0f));
 
