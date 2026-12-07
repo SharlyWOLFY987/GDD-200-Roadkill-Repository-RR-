@@ -7,6 +7,8 @@ public class EntityController : MonoBehaviour
     public Animator deerManAnim;
 
     public bool canHonk;
+    public bool isTakingDamage;
+    public bool isAttacking;
 
     // variables for moving, rotation, and moving to player speed
     public float moveSpeed;
@@ -38,8 +40,6 @@ public class EntityController : MonoBehaviour
     public bool isTriggered;
     public bool isFleeing;
     public GameManager gameManager;
-    public bool isTakingDamage;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -54,6 +54,7 @@ public class EntityController : MonoBehaviour
         lookingAtPlayer();
         runningAwayFromPlayer();
         DespawnLocation();
+        Attacking();
     }
    
 
@@ -186,12 +187,25 @@ public class EntityController : MonoBehaviour
 
     IEnumerator entityMoveAwayRoutine()
     {
-        deerManAnim.SetBool("isAttacking", true);
+        isAttacking = true;
         isTriggered = false;
         canHonk = false;
         yield return new WaitForSeconds(5);
         gameManager.carDamage++;
-        deerManAnim.SetBool("isAttacking", false);
+        isAttacking = false;
         Despawning = true;
     }
+
+    void Attacking()
+    {
+        if(isAttacking == true)
+        {
+            deerManAnim.SetBool("isAttacking", true);
+        }
+        if(isAttacking == false)
+        {
+            deerManAnim.SetBool("isAttacking", false);
+        }
+    }
+
 }
