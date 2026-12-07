@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public int waterfallPhotosTaken; // spawns no entity as of now
     public bool entSpawned = false;
     public bool deerManSpawned = false;
+    public string playerLocation;
     [Header("Car Damage")]
     public int carDamage;
     public GameObject carFront;
@@ -139,6 +140,10 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
+        Debug.Log(entSpawned);
+        // stores current player location for easy access in other scripts
+        playerLocation = navigationController.currentLocation;
+
         credBarReference.SetCredibility(startingCredibility+((totalLikes-totalDislikes)*credibilityMultiplier));
         credibility = credBarReference.GetComponent<Slider>().value; // sets credibility to the value of the slider for this and other scripts to use
         if(credibility > maxCredibility)
@@ -165,16 +170,42 @@ public class GameManager : MonoBehaviour
             // spawn nothing, but here just in case
         }
         //-------------------------------- snow shenanigans ------------------------------------
+        /*
         if(!normalSnowActive && !entSpawned && !String.Equals(navigationController.currentLocation, "roadside", StringComparison.Ordinal))
         {
-            //Debug.Log("the Ent's snow is gone");
+            Debug.Log("the Ent's snow is gone");
             StartCoroutine(IntenseToNormalSnow());
         }
 
         if(!normalSnowActive && DeerMan.GetComponent<EntityController>().Despawning) // if the deer man isn't spawned in and is currently //&& !deerManSpawned
         {
-            //Debug.Log("Deer Man's snow is gone");
+            Debug.Log("Deer Man's snow is gone");
             StartCoroutine(IntenseToNormalSnow());
+        }
+        */
+        if(String.Equals(playerLocation, "roadside", StringComparison.Ordinal))
+        {
+            if (entSpawned)
+            {
+                SetActiveSnowParticle("intense");
+            }
+            else // if the ent is not spawned
+            {
+                SetActiveSnowParticle("normal");
+            }
+        }else if(String.Equals(playerLocation, "tunnel", StringComparison.Ordinal))
+        {
+            if (deerManSpawned)
+            {
+                SetActiveSnowParticle("intense");
+            }
+            else
+            {
+                SetActiveSnowParticle("normal");
+            }
+        }else if(String.Equals(playerLocation, "waterfall", StringComparison.Ordinal))
+        {
+            SetActiveSnowParticle("normal");
         }
 
 
