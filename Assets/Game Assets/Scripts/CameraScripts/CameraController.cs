@@ -76,6 +76,9 @@ public class CameraController : MonoBehaviour
         cameraArt.SetActive(false);
         playerCameraLight.SetActive(false);
         lockedCursor = true;
+
+        //Chuck, starts the camera in the laptop
+        isLookingAtLaptop = true;
     }
 
 
