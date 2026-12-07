@@ -4,9 +4,12 @@ using UnityEngine.Rendering.Universal;
 
 public class AttackScreenShakes : MonoBehaviour
 {
+    [Header("What to Know about This Script")]
+    [TextArea(1, 1000)]
+    [Tooltip("Doesn't do anything! It needs to be here anyways")]
+    public string tldr = "This script loads a fade transition and moves the player to the next area.";
+
     public ScreenShake screenShake;
-    public EntBehavior entScript;
-    public EntityController entityController;
     public CameraController cameraController;
     [Header("Post-Processing")]
     public Volume volume;
@@ -31,23 +34,44 @@ public class AttackScreenShakes : MonoBehaviour
             vignette.intensity.value = vignetteIntensity;
             vignette.active = threatVignetteToggle;
         }
+        // --------------------------------- ENT -------------------------------------------------------
+        if (gameObject.GetComponent<EntBehavior>() != null) // if this cryptid has the EntBehavior script
+        {
+        EntBehavior entScript = gameObject.GetComponent<EntBehavior>();
+           if (entScript.isApproachingCar && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
+            {
+                //screenShake.approachBool = true;
+                //screenShake.approachBool = entScript.isAttacking;
+                StartCoroutine(screenShake.CryptidApproachShake());
+                threatVignetteToggle = true;
+            }else if (!entScript.isApproachingCar || entScript.isIdle)
+            {
+                threatVignetteToggle = false;
+            }
+            if (entScript.isAttacking && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
+            {
+                //screenShake.attackBool = true;
+                //screenShake.attackBool = entScript.isAttacking;
+                StartCoroutine(screenShake.CryptidAttackShake());
+                
+            } 
+        }
 
-        if (entScript.isApproachingCar && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
+        // --------------------------- DEER MAN -----------------------------------
+        if(gameObject.GetComponent<EntityController>() != null)
         {
-            //screenShake.approachBool = true;
-            //screenShake.approachBool = entScript.isAttacking;
-            StartCoroutine(screenShake.CryptidApproachShake());
-            threatVignetteToggle = true;
-        }else if (!entScript.isApproachingCar || entScript.isIdle)
-        {
-            threatVignetteToggle = false;
+            EntityController deerScript = gameObject.GetComponent<EntityController>();
+
+            /*
+            if deer man is approaching the car
+                StartCoroutine(screenShake.CryptidApproachShake());
+                threatVignetteToggle = true;
+            else if der man is not approaching the car or if it's idle
+                threatVignetteToggle = false;
+
+            if the deer man is attacking and the other screen shake conditions
+            */
         }
-        if (entScript.isAttacking && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
-        {
-            //screenShake.attackBool = true;
-            //screenShake.attackBool = entScript.isAttacking;
-            StartCoroutine(screenShake.CryptidAttackShake());
-            
-        }
+        
     }
 }
