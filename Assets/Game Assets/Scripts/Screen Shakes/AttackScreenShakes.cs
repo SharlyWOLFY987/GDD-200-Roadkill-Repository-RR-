@@ -68,7 +68,7 @@ public class AttackScreenShakes : MonoBehaviour
                 StartCoroutine(screenShake.CryptidApproachShake());
                 threatVignetteToggle = true;                
             }
-            else if(deerScript.isApproachingCar || deerScript.isIdle)
+            else if(!deerScript.isApproachingCar || deerScript.isIdle)
             {
                 threatVignetteToggle = false;
             }
