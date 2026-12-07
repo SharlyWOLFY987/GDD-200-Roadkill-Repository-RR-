@@ -72,7 +72,6 @@ public class AttackScreenShakes : MonoBehaviour
                 threatVignetteToggle = false;
             }
             /*
-
             if(deerScript.isAttacking && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
             {
                 StartCoroutine(screenShake.CryptidAttackShake());
