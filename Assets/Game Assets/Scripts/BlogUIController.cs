@@ -9,6 +9,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void Start()
     {
         blogUI.SetActive(true);
+        inLaptop = true;
+        //Cursor.visible = true;
     }
 
     // Update is called once per frame
