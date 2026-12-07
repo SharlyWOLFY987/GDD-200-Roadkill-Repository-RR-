@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
     IEnumerator delay()
     {
         screenCracks.SetActive(true);
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
    public void playGame()

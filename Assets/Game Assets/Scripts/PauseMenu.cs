@@ -8,6 +8,8 @@ public class PauseMenu : MonoBehaviour
     public static bool GameIsPaused = false;
 
     public GameObject pauseMenuUI;
+
+    public CameraController CameraController;
     
     void Update()
     {
@@ -29,8 +31,15 @@ public class PauseMenu : MonoBehaviour
     {
         pauseMenuUI.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = true;
-        Time.timeScale = 1.0f;
+        if (CameraController.isLookingAtLaptop)
+        {
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.visible = false;
+        }
+            Time.timeScale = 1.0f;
         GameIsPaused = false;
     }
 
@@ -41,6 +50,8 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = true;
         Time.timeScale = 0f;
         GameIsPaused = true;
+        CameraController.canUseCamera = false;
+
     }
 
 
