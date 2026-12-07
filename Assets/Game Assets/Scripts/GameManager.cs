@@ -140,7 +140,6 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        Debug.Log(entSpawned);
         // stores current player location for easy access in other scripts
         playerLocation = navigationController.currentLocation;
 
