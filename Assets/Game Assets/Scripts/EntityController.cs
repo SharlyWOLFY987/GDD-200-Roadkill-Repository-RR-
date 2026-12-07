@@ -3,7 +3,8 @@ using System.Collections;
 
 public class EntityController : MonoBehaviour
 {
-    private CarHorn carHornScript;
+    public CarHorn carHornScript;
+    public Animator deerManAnim;
 
     public bool canHonk;
 
@@ -17,7 +18,6 @@ public class EntityController : MonoBehaviour
 
     //transform that entity rotate towards 
     public Transform lookPlayer;
-
     public bool isWaiting;
     public bool isLookingAtPlayer;
 
@@ -46,8 +46,6 @@ public class EntityController : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
-
-        carHornScript = GameObject.Find("Car Front Piece").GetComponent<CarHorn>();
     }
 
     void Update()
@@ -67,10 +65,11 @@ public class EntityController : MonoBehaviour
 
     void EntityMovement()
     {
-
             // checks if the player is moving
             if (isMoving == true)
             {
+                deerManAnim.SetBool("isWalking", true);
+            deerManAnim.SetBool("isIdle", false);
                 //checks if player is moving to the location one
                 if (moveToLocationOne == true)
                 {
@@ -179,16 +178,20 @@ public class EntityController : MonoBehaviour
     IEnumerator moveRoutine()
     {
         isMoving = false;
+        deerManAnim.SetBool("isWalking", false);
+        deerManAnim.SetBool("isIdle",  true);
         yield return new WaitForSeconds(5);
         isMoving = true;
     }
 
     IEnumerator entityMoveAwayRoutine()
     {
+        deerManAnim.SetBool("isAttacking", true);
         isTriggered = false;
         canHonk = false;
         yield return new WaitForSeconds(5);
         gameManager.carDamage++;
+        deerManAnim.SetBool("isAttacking", false);
         Despawning = true;
     }
 }
