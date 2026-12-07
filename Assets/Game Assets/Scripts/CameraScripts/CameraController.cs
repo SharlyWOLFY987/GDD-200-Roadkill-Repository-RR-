@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
 {
 
+    public PauseMenu PauseMenu;
 
     //art for the camera UI
     public GameObject cameraArt;
@@ -160,7 +161,10 @@ public class CameraController : MonoBehaviour
         lookingLeftFunction();
         lookingRightFunction();
         LaptopFunction();
-        FreeLook();
+        if(PauseMenu.GameIsPaused == false)
+        {
+            FreeLook();
+        }
     }
 
 
