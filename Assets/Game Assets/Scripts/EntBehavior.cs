@@ -35,6 +35,7 @@ public class EntBehavior : MonoBehaviour
     public Transform locationTwoBody;
     public Transform locationThreeBody;
 
+    public bool isApproachingCar;
     public bool isMoving;
     public bool moveToLocationOne;
     public bool moveToLocationTwo;
@@ -50,6 +51,7 @@ public class EntBehavior : MonoBehaviour
 
     //Animation Things
     [SerializeField] private Animator animator;//change speed with animator.speed = xf
+    [SerializeField] private Transform entVisual;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -58,6 +60,8 @@ public class EntBehavior : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
+
+        isApproachingCar = false; // used for screen shake
     }
 
     void Update()
@@ -98,6 +102,7 @@ public class EntBehavior : MonoBehaviour
         // Move to Location 1
         if (moveToLocationOne)
         {
+            Debug.Log("1st Running");
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 locationOne.position,
@@ -106,6 +111,9 @@ public class EntBehavior : MonoBehaviour
 
             if (Vector3.Distance(transform.position, locationOne.position) < 0.1f)
             {
+                Debug.Log("2nd Running");
+
+                transform.rotation = Quaternion.Euler(0, 180, 0);
                 StartCoroutine(moveRoutine());
 
                 moveToLocationOne = false;
@@ -144,6 +152,7 @@ public class EntBehavior : MonoBehaviour
 
             if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
             {
+                transform.rotation = Quaternion.Euler(0, 0, 0);
                 StartCoroutine(moveRoutine());
 
                 moveToLocationOne = true;
@@ -176,37 +185,56 @@ public class EntBehavior : MonoBehaviour
                     targetPosition,
                     moveToPlayerSpeed * Time.deltaTime
                 );
+                isApproachingCar = true;
             }
             else if (!hasRan)
             {
                 // Ent has reached the car
                 StartCoroutine(Attack());
                 hasRan = true;
+                isApproachingCar = false; // Chuck - the cryptid is no longer chasing the car
             }
         }
     }
 
+    /*void FacePlayer()
+    {
+        Vector3 direction = Player.position - entVisual.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.01f)
+            return;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        entVisual.localRotation = Quaternion.Slerp(
+            entVisual.localRotation,
+            Quaternion.Inverse(transform.rotation) * targetRotation,
+            lookRotationSpeed * Time.deltaTime
+        );
+    }*/
     void FacePlayer()
     {
-            Vector3 targetPosition = Player.position;
-            targetPosition.y = transform.position.y;
-            // Rotate towards player
-            Vector3 direction = targetPosition - transform.position;
+        Vector3 targetPosition = Player.position;
+        targetPosition.y = transform.position.y;
+        // Rotate towards player
+        Vector3 direction = targetPosition - transform.position;
 
-            if (direction != Vector3.zero)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
+        if (direction != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
 
-                transform.rotation = Quaternion.Slerp(
-                    transform.rotation,
-                    targetRotation,
-                    lookRotationSpeed * Time.deltaTime
-                );
-                Debug.Log(transform.eulerAngles);
-            }
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                targetRotation,
+                lookRotationSpeed * Time.deltaTime
+            );
+            Debug.Log(transform.eulerAngles);
+        }
     }
-        // checks if entity has entered a collider
-        void OnTriggerEnter(Collider other)
+    // checks if entity has entered a collider
+    void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("PlayerCollide"))
         {
@@ -223,6 +251,8 @@ public class EntBehavior : MonoBehaviour
     }
     public void DespawnEnt()
     {
+        gameManager.entSpawned = false; // Chuck, lets the game manager know that the ent has despawned
+        isApproachingCar = false; // here because the line to disable the boolean doesn't work while the Ent is disabled
         entityTest.SetActive(false);
 
         // Reset behavior
@@ -298,5 +328,6 @@ public class EntBehavior : MonoBehaviour
         animator.SetBool("IsMoving", isMoving);
         animator.SetBool("IsIdle", isIdle);
         animator.SetBool("IsAttacking", isAttacking);
+        
     }
 }
