@@ -62,16 +62,16 @@ public class AttackScreenShakes : MonoBehaviour
         {
             EntityController deerScript = gameObject.GetComponent<EntityController>();
 
-            /*
-            if(deerScript.isApproachingCar && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
+            if(deerScript.isLookingAtPlayer && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
             {
                 StartCoroutine(screenShake.CryptidApproachShake());
-                threatVignetteToggle = true;                
+                threatVignetteToggle = true;             
             }
-            else if(!deerScript.isApproachingCar || deerScript.isIdle)
+            else if(!deerScript.isLookingAtPlayer)
             {
                 threatVignetteToggle = false;
             }
+            /*
 
             if(deerScript.isAttacking && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
             {
