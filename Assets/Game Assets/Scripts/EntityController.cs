@@ -5,6 +5,7 @@ public class EntityController : MonoBehaviour
 {
     public CarHorn carHornScript;
     public Animator deerManAnim;
+    public CryptidSortingLayerTesting sortingLayerScript;
 
     public bool canHonk;
     public bool isTakingDamage;
@@ -55,6 +56,7 @@ public class EntityController : MonoBehaviour
         runningAwayFromPlayer();
         DespawnLocation();
         Attacking();
+        sortinLayer();
     }
    
 
@@ -132,6 +134,7 @@ public class EntityController : MonoBehaviour
         }
         if (isLookingAtPlayer)
         {
+            deerManAnim.speed = 3f;
             // creates a vector three and is equal to the player position
             Vector3 targetPosition = Player.position;
 
@@ -139,8 +142,8 @@ public class EntityController : MonoBehaviour
             targetPosition.y = transform.position.y;
 
             // moves the entity towards the player
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveToPlayerSpeed * Time.deltaTime);
-            if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
+            transform.position = Vector3.MoveTowards(transform.position, Player.position, moveToPlayerSpeed * Time.deltaTime);
+            if(Vector3.Distance(transform.position, Player.position) < 0.1f)
             {
                 canHonk = false;
                 isLookingAtPlayer = false;
@@ -155,6 +158,7 @@ public class EntityController : MonoBehaviour
     {
         if(Despawning)
         {
+            deerManAnim.speed = 3f;
             transform.position = Vector3.MoveTowards(transform.position, despawnLocation.position, moveToPlayerSpeed * Time.deltaTime);
             if(transform.position == despawnLocation.position)
             {
@@ -200,11 +204,28 @@ public class EntityController : MonoBehaviour
     {
         if(isAttacking == true)
         {
+            deerManAnim.speed = 1;
             deerManAnim.SetBool("isAttacking", true);
         }
         if(isAttacking == false)
         {
             deerManAnim.SetBool("isAttacking", false);
+        }
+    }
+
+    void sortinLayer()
+    {
+        float distance = Vector3.Distance(transform.position, Player.position);
+
+        if (distance >= 112 && distance <= 240)
+        {
+            Debug.Log("Far Ring");
+            sortingLayerScript.SetSortingLayer(sortingLayerScript.farRing);
+        }
+        if (distance <= 112)
+        {
+            Debug.Log("Close Ring");
+            sortingLayerScript.SetSortingLayer(sortingLayerScript.closeRing);
         }
     }
 
