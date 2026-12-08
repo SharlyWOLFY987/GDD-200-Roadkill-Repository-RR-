@@ -2,7 +2,6 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Assemblies;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class EntBehavior : MonoBehaviour
 {
