@@ -52,8 +52,6 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
         normalSnowActive = true;
     }
     public void DamageCar(){
@@ -140,7 +138,6 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        Debug.Log(entSpawned);
         // stores current player location for easy access in other scripts
         playerLocation = navigationController.currentLocation;
 
