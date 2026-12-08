@@ -53,7 +53,7 @@ public class AttackScreenShakes : MonoBehaviour
                 //screenShake.attackBool = true;
                 //screenShake.attackBool = entScript.isAttacking;
                 StartCoroutine(screenShake.CryptidAttackShake());
-                
+                threatVignetteToggle = true;
             } 
         }
 
@@ -75,6 +75,7 @@ public class AttackScreenShakes : MonoBehaviour
             if(deerScript.isAttacking && cameraController.isLookingAtLaptop == false && cameraController.isNotLookingAtLaptop == false && cameraController.laptopFunction == false)
             {
                 StartCoroutine(screenShake.CryptidAttackShake());
+                threatVignetteToggle = true;
             }
         }
         
