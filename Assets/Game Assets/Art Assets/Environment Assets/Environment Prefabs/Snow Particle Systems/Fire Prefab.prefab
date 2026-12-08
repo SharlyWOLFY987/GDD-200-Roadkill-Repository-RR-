@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5209225635705403698}
   - component: {fileID: 3524857837948364222}
   m_Layer: 0
-  m_Name: Snow_Normal
+  m_Name: Fire Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
