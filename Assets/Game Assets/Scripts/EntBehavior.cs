@@ -56,8 +56,8 @@ public class EntBehavior : MonoBehaviour
 
     //Sorting
     [SerializeField] private CryptidSortingLayerTesting sortLayer;
-    public Transform b;
-    public Transform c;
+    //public Transform b;
+    //public Transform c;
     public float result;
 
 
@@ -69,7 +69,7 @@ public class EntBehavior : MonoBehaviour
         isLookingAtPlayer = false;
 
         isApproachingCar = false; // used for screen shake
-        result = Vector3.Distance(b.position, c.position);
+        //result = Vector3.Distance(b.position, c.position);
     }
 
     void Update()
