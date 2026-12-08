@@ -163,6 +163,7 @@ public class EntityController : MonoBehaviour
             if(transform.position == despawnLocation.position)
             {
                 gameObject.SetActive(false);
+                gameManager.deerManSpawned = false;
             }
         }
     }
