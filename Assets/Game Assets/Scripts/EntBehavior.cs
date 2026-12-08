@@ -2,6 +2,8 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Assemblies;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
+using static UnityEngine.LowLevelPhysics2D.PhysicsLayers;
 
 public class EntBehavior : MonoBehaviour
 {
@@ -11,7 +13,7 @@ public class EntBehavior : MonoBehaviour
     public float lookRotationSpeed;
     public float rotationSpeed;
     public bool isIdle;
-   
+
     //transform that entity moves towards 
     public Transform Player;
     public bool isTrigger;
@@ -52,6 +54,12 @@ public class EntBehavior : MonoBehaviour
     [SerializeField] private Animator animator;//change speed with animator.speed = xf
     [SerializeField] private Transform entVisual;
 
+    //Sorting
+    [SerializeField] private CryptidSortingLayerTesting sortLayer;
+    public Transform b;
+    public Transform c;
+    public float result;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,16 +69,18 @@ public class EntBehavior : MonoBehaviour
         isLookingAtPlayer = false;
 
         isApproachingCar = false; // used for screen shake
+        result = Vector3.Distance(b.position, c.position);
     }
 
     void Update()
     {
-       lookingAtPlayer();
-       EntityMovement();
-       FacePlayer();
-       UpdateAnimations();
+        lookingAtPlayer();
+        EntityMovement();
+        FacePlayer();
+        UpdateAnimations();
+        SortingLayer();
 
-       //Debug.Log($"Moving: {isMoving}, Idle: {isIdle}, Attacking: {isAttacking}");
+        //Debug.Log($"Moving: {isMoving}, Idle: {isIdle}, Attacking: {isAttacking}");
 
         if (Nav == null)
         {
@@ -90,12 +100,12 @@ public class EntBehavior : MonoBehaviour
     }
 
 
-   void EntityMovement()
+    void EntityMovement()
     {
-            if (isTrigger)
-                return;
+        if (isTrigger)
+            return;
 
-            if (!isMoving)
+        if (!isMoving)
             return;
 
         // Move to Location 1
@@ -112,7 +122,7 @@ public class EntBehavior : MonoBehaviour
             {
                 Debug.Log("2nd Running");
 
-                transform.rotation = Quaternion.Euler(0, 180, 0);
+                //transform.rotation = Quaternion.Euler(0, 180, 0);
                 StartCoroutine(moveRoutine());
 
                 moveToLocationOne = false;
@@ -151,7 +161,7 @@ public class EntBehavior : MonoBehaviour
 
             if (Vector3.Distance(transform.position, locationThree.position) < 0.1f)
             {
-                transform.rotation = Quaternion.Euler(0, 0, 0);
+                //transform.rotation = Quaternion.Euler(0, 0, 0);
                 StartCoroutine(moveRoutine());
 
                 moveToLocationOne = true;
@@ -185,9 +195,12 @@ public class EntBehavior : MonoBehaviour
                     moveToPlayerSpeed * Time.deltaTime
                 );
                 isApproachingCar = true;
+                animator.speed = 2f;//this is the mulitplier for running to attack
             }
             else if (!hasRan)
             {
+                animator.speed = 1f;
+
                 // Ent has reached the car
                 StartCoroutine(Attack());
                 hasRan = true;
@@ -196,7 +209,7 @@ public class EntBehavior : MonoBehaviour
         }
     }
 
-    /*void FacePlayer()
+    void FacePlayer()
     {
         Vector3 direction = Player.position - entVisual.position;
         direction.y = 0f;
@@ -205,15 +218,16 @@ public class EntBehavior : MonoBehaviour
             return;
 
         Quaternion targetRotation =
-            Quaternion.LookRotation(direction);
+            Quaternion.LookRotation(direction) *
+            Quaternion.Euler(0f, 180f, 0f);
 
         entVisual.localRotation = Quaternion.Slerp(
             entVisual.localRotation,
             Quaternion.Inverse(transform.rotation) * targetRotation,
             lookRotationSpeed * Time.deltaTime
         );
-    }*/
-    void FacePlayer()
+    }
+    /*void FacePlayer()
     {
         Vector3 targetPosition = Player.position;
         targetPosition.y = transform.position.y;
@@ -231,7 +245,7 @@ public class EntBehavior : MonoBehaviour
             );
             Debug.Log(transform.eulerAngles);
         }
-    }
+    }*/
     // checks if entity has entered a collider
     void OnTriggerEnter(Collider other)
     {
@@ -322,11 +336,27 @@ public class EntBehavior : MonoBehaviour
         moveToLocationTwo = false;
         moveToLocationThree = false;
     }
+    void SortingLayer()
+    {
+        if (Vector3.Distance(Player.position, entVisual.position) < 40)
+        {
+            sortLayer.SetSortingLayer("closeRing");
+        }
+        else if (Vector3.Distance(Player.position, entVisual.position) < 80)
+        {
+            sortLayer.SetSortingLayer("midRing");
+        }
+        else if (Vector3.Distance(Player.position, entVisual.position) > 80) 
+        {
+            sortLayer.SetSortingLayer("farRing");
+        }
+    }
     void UpdateAnimations()
     {
         animator.SetBool("IsMoving", isMoving);
         animator.SetBool("IsIdle", isIdle);
         animator.SetBool("IsAttacking", isAttacking);
-        
+
     }
+    
 }
