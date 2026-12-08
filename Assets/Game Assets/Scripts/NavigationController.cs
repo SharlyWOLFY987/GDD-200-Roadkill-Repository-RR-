@@ -49,18 +49,18 @@ public class NavigationController : MonoBehaviour
     }
     public void Road()
     {
-        SetDestination(roadside);
         currentLocation = "roadside";
+        SetDestination(roadside);
 
     }
     public void Tunnels()
     {
-        SetDestination(tunnel);
         currentLocation = "tunnel";
+        SetDestination(tunnel);
     }
     public void Water()
     {
-        SetDestination(waterfall);
         currentLocation = "waterfall";
+        SetDestination(waterfall);
     }
 }
