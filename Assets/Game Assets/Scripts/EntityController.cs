@@ -7,6 +7,7 @@ public class EntityController : MonoBehaviour
     public Animator deerManAnim;
     public CryptidSortingLayerTesting sortingLayerScript;
 
+    public Transform[] spawnLocations;
     public bool canHonk;
     public bool isTakingDamage;
     public bool isAttacking;
@@ -47,6 +48,9 @@ public class EntityController : MonoBehaviour
         isMoving = true;
         moveToLocationOne = true;
         isLookingAtPlayer = false;
+
+        int randomIndex = Random.Range(0, spawnLocations.Length);
+        transform.position = spawnLocations[randomIndex].position;
     }
 
     void Update()
