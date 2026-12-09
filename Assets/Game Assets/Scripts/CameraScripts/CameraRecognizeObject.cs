@@ -29,7 +29,7 @@ public class CameraRecognizeObjects : MonoBehaviour
 
     [Header("Photo Taking")]
     public GameObject gameManager; // game manager object reference
-    private GameManager gameMangerScript; // game manager script reference
+    public GameManager gameMangerScript; // game manager script reference
     private EvidencePhotoArray evidencePhotoArray; //in-script reference for the evidence photos
     public GameObject cameraLight;
     public List<Texture> photoGalleryList; //the list where the player's photos are stored. List is used for flexibility (the size is variable)
@@ -43,7 +43,6 @@ public class CameraRecognizeObjects : MonoBehaviour
     void Start()
     {
         evidencePhotoArray = gameManager.GetComponent<EvidencePhotoArray>(); // gets all of the evidence photos in the game (NOT what goes into the photo gallery)
-        gameMangerScript = gameManager.GetComponent<GameManager>();
     }
     IEnumerator RemoveEvidenceRoutine(GameObject obj)
     {
@@ -85,8 +84,14 @@ public class CameraRecognizeObjects : MonoBehaviour
             if (Input.GetMouseButtonDown(0) && canTakePhoto) //when left mouse is pressed
             {
                 //sets target cryptid angered variable to true (they are slightly different scripts)
-                deerMan.GetComponent<EntityController>().isTriggered = true;
-                theEnt.GetComponent<EntBehavior>().isTrigger = true;
+                if(String.Equals(gameMangerScript.playerLocation, "roadside", StringComparison.Ordinal)){
+                    theEnt.GetComponent<EntBehavior>().isTrigger = true;
+                }
+                if(String.Equals(gameMangerScript.playerLocation, "tunnel", StringComparison.Ordinal))
+                {
+                     deerMan.GetComponent<EntityController>().isTriggered = true;
+                }
+
                 for(int i = 0; i < evidencePhotoArray.evidenceImages.Length; i++)
                 {
                     //Debug.Log(i); //puts the amount of evidence photos total into the log (for testing)
