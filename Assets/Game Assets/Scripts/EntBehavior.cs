@@ -211,19 +211,18 @@ public class EntBehavior : MonoBehaviour
 
     void FacePlayer()
     {
-        Vector3 direction = Player.position - entVisual.position;
+        Vector3 direction = Player.position - transform.position;
         direction.y = 0f;
 
         if (direction.sqrMagnitude < 0.01f)
             return;
 
         Quaternion targetRotation =
-            Quaternion.LookRotation(direction) *
-            Quaternion.Euler(0f, 180f, 0f);
+            Quaternion.LookRotation(direction) * Quaternion.Euler(0f, 180f, 0f);
 
-        entVisual.localRotation = Quaternion.Slerp(
-            entVisual.localRotation,
-            Quaternion.Inverse(transform.rotation) * targetRotation,
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
             lookRotationSpeed * Time.deltaTime
         );
     }
@@ -338,17 +337,23 @@ public class EntBehavior : MonoBehaviour
     }
     void SortingLayer()
     {
-        if (Vector3.Distance(Player.position, entVisual.position) < 40)
+        float distance =
+        Vector3.Distance(Player.position, entVisual.position);
+
+        if (distance < 40)
         {
-            sortLayer.SetSortingLayer("closeRing");
+            Debug.Log("closeRing");
+            sortLayer.SetSortingLayer(sortLayer.closeRing);
         }
-        else if (Vector3.Distance(Player.position, entVisual.position) < 80)
+        else if (distance < 80)
         {
-            sortLayer.SetSortingLayer("midRing");
+            Debug.Log("midRing");
+            sortLayer.SetSortingLayer(sortLayer.midRing);
         }
-        else if (Vector3.Distance(Player.position, entVisual.position) > 80) 
+        else if (distance > 80) 
         {
-            sortLayer.SetSortingLayer("farRing");
+            Debug.Log("frRing");
+            sortLayer.SetSortingLayer(sortLayer.farRing);
         }
     }
     void UpdateAnimations()

@@ -40,6 +40,6 @@ public class ScaleWithDistance : MonoBehaviour
         );
 
         transform.localScale = initialScale * scale;
-        Debug.Log($"Distance: {distance} Scale: {transform.localScale}");
+        //Debug.Log($"Distance: {distance} Scale: {transform.localScale}");
     }
 }
