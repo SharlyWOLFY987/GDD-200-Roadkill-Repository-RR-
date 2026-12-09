@@ -213,7 +213,7 @@ public class EntBehavior : MonoBehaviour
 
     void FacePlayer()
     {
-        Vector3 direction = Player.position - transform.position;
+        Vector3 direction = lookPlayer.position - transform.position;
         direction.y = 0f;
 
         if (direction.sqrMagnitude < 0.01f)
@@ -222,7 +222,7 @@ public class EntBehavior : MonoBehaviour
         Quaternion targetRotation =
             Quaternion.LookRotation(direction); //* Quaternion.Euler(0f, 180f, 0f);
 
-        transform.rotation = Quaternion.Slerp(
+        transform.rotation = Quaternion.RotateTowards(
             transform.rotation,
             targetRotation,
             lookRotationSpeed * Time.deltaTime
@@ -300,7 +300,7 @@ public class EntBehavior : MonoBehaviour
     public IEnumerator Attack()
     {
         isAttacking = true;
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(6.5f);
         isAttacking = false;
 
         gameManager.carDamage++;
@@ -347,12 +347,12 @@ public class EntBehavior : MonoBehaviour
             Debug.Log("closeRing");
             sortLayer.SetSortingLayer(sortLayer.closeRing);
         }
-        else if (distance < 80)
+        else if (distance < 60)
         {
             Debug.Log("midRing");
             sortLayer.SetSortingLayer(sortLayer.midRing);
         }
-        else if (distance > 80) 
+        else if (distance > 60) 
         {
             Debug.Log("frRing");
             sortLayer.SetSortingLayer(sortLayer.farRing);

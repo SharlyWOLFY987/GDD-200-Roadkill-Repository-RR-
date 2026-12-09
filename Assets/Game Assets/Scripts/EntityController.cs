@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class EntityController : MonoBehaviour
 {
@@ -42,6 +43,11 @@ public class EntityController : MonoBehaviour
     public bool isTriggered;
     public bool isFleeing;
     public GameManager gameManager;
+
+    [Header("Sorting layer distances")]
+    public float closeRingNum;
+    public float midRingNum;
+    public float farRingNum;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -221,15 +227,21 @@ public class EntityController : MonoBehaviour
     void sortinLayer()
     {
         float distance = Vector3.Distance(transform.position, Player.position);
+        Debug.Log(distance);
 
-        if (distance >= 112 && distance <= 240)
+        if (distance >= midRingNum && distance <= farRingNum)
         {
-            Debug.Log("Far Ring");
+            //Debug.Log("Far Ring");
             sortingLayerScript.SetSortingLayer(sortingLayerScript.farRing);
         }
-        if (distance <= 112)
+        if(distance > closeRingNum && distance < midRingNum)
         {
-            Debug.Log("Close Ring");
+            //Debug.Log("Mid Ring");
+            sortingLayerScript.SetSortingLayer(sortingLayerScript.midRing);
+        }
+        if (distance <= closeRingNum)
+        {
+            //Debug.Log("Close Ring");
             sortingLayerScript.SetSortingLayer(sortingLayerScript.closeRing);
         }
     }
