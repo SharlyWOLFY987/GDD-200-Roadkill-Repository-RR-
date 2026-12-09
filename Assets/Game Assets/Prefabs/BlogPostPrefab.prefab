@@ -438,15 +438,15 @@ MonoBehaviour:
   - IlikePork23
   - OrangeHat7^%
   verUsernames:
-  - PaigeArtist56
-  - CharlieMcDuck
-  - OvertheBenjies
+  - PaigeMainsArtistDbD
+  - ChuckMcDuck
+  - ILoveSundays
   - Hershal'sChocolate
   - Calilovesharks
-  - ChuckChuck00
+  - Charlie00**
   - MattisFantastic^^
   - SharkFan23
-  - AdrainANDNoir:)
+  - ArrayAndNoir
   - ChrisISBACK!2$
   correctComments:
   - That's so cool!
@@ -455,6 +455,12 @@ MonoBehaviour:
   - You're so lucky you found that!
   - So creepy!
   - So jealous!
+  - Finally, some good evidence!
+  - I knew something was out there!
+  - That's actually insane!
+  - Keep investigating!
+  - I wish I found something like that!
+  - This is why I check this blog every day!
   incorrectComments:
   - Are you sure that's right?
   - That doesn't match what I've seen
@@ -462,31 +468,147 @@ MonoBehaviour:
   - Did you mean to tag it like that?
   - Is this a serious post?
   - What is that even supposed to be??
-  deermanCorrect:
-  - I've seen similar things from the Deer Man! Keep looking for more deer-like evidence.
-  - Looks like some good Deer Man evidence! Try finding more like that.
-  - You're right, that's definetly the Deer Man.
-  deermanIncorrect:
-  - That doesn't seem quite right, I've seen similar evidence for the Deer Man instead.
-  - This looks more like it belongs to the Deer Man
-  entCorrect:
-  - I've seen similar things from the Ent! Keep looking for more tree-like evidence.
-  - Looks like some good Ent evidence! Try finding more like this.
-  - You're right, that's definetly the Ent.
-  entIncorrect:
-  - That doesn't seem quite right, I've seen similar evidence for the Ent instead.
-  - This looks more like it belongs to the Ent
-  roadkillCorrect:
-  - This is definetly a strange picture, try finding some more like this.
-  - I've never seen anything like this, do we have a new creature?
-  - This doesn't fit any of the known creatures from this area, keeping looking for
-    more like that.
-  - This is new, I wonder if we've missed a creature.
-  roadkillIncorrect:
-  - I don't know what that is but it seems like something important
-  fakeEvidence:
-  - This doesn't seem like anything that needs to be posted.
-  - Just looks like a normal picture, not everything needs to be posted!
+  - Maybe double check your evidence?
+  - I don't think you've got the right idea.
+  - Someone needs to read the cryptid descriptions.
+  - That tag doesn't make much sense.
+  - I think you missed something here.
+  - Try looking at the cryptids first.
+  deermanDEERCorrect:
+  - Wow I can't beleive you caught a photo of the Deer Man!
+  - THAT'S HIM!! I've been waiting for someone to get a picture!
+  - No way, that's actually the Deer Man! Great find!
+  - I've heard so many stories about him, never thought we'd get a picture!
+  deermanDEERIncorrect:
+  - Did you tag this wrong on purpose? That is clearly the Deer Man. Look at the
+    photos on the left of the blog for more information
+  - That's literally the Deer Man! Look at the photos on the left of the blog!
+  - That's not just some random deer, that's the Deer Man!
+  deermanAntlerCorrect:
+  - So cool that you found a Deer Man antler! Keep looking around the tunnel for
+    him!
+  - Another piece of Deer Man evidence! I wonder how old that antler is?
+  - That's definitely worth keeping an eye on. The Deer Man might be close!
+  deermanAntlerIncorrect:
+  - I've heard of the Deer Man droping antlers, maybe this is from him
+  - That's suspiciously similar to the Deer Man's antlers!
+  deermanTracksCorrect:
+  - No deer that I know walks on two legs other than the Deer Man, great find!
+  - Two legs?? Yeah, that's not a normal deer!
+  - Looks like the Deer Man has been through here recently! Keep an eye out for him!
+  deermanTracksIncorrect:
+  - Look closer, it looks like it was walking on two legs, possibly the Deer Man?
+  - Looks like deer tracks, was it walking on two legs? I think you found evidence
+    of the Deer Man
+  deermanJawCorrect:
+  - Woah that's a crazy jaw, you are right in saying it's the Deer Man, look at those
+    teeth!
+  - Those are NOT normal deer teeth, the Deer Man must be close!
+  deermanJawIncorrect:
+  - That's a weird jaw, I think the Deer Man has teeth like that
+  - I've heard the Deer Man has a jaw just like that! Try looking at the Deer Man
+    tag on the left for more informantion!
+  - Look at those teeth! Looks like a deer jaw but with some scary teeth, must be
+    the Deer Man!!
+  deermanBloodCorrect:
+  - That's a lot of blood, how is the Deer Man still up and walking? Look around
+    the tunnel for more clues
+  - That blood looks fresh, keep an eye out for the Deer Man!
+  deermanBloodIncorrect:
+  - I don't know of any other entity in this forest that bleeds that much other than
+    the Deer Man
+  - I think the Deer Man is known for losing a lot of blood like that, look at the
+    tags on the left to confirm!
+  entENTCorrect:
+  - I've never seen a proper photo of the Ent before! Amazing picture!
+  - NO WAY, someone actually got a picture of the Ent!
+  - I've been waiting for someone to find the Ent. Great work!
+  entENTIncorrect:
+  - That is clearly the Ent, look at the photos on the left for more information!
+  - Check the tags on the left, I think that's the Ent!
+  entBarkCorrect:
+  - Ew that's definetly Ent bark, the veins are always a giveaway
+  - I've never seen a tree like that before. Great Ent evidence!
+  entBarkIncorrect:
+  - Look at the veins on it! That's a sign on the Ent and not some normal tree!
+  - Normal trees don't have veins like that. Check the tags on the left for more
+    information!
+  - Those markings are exactly what we've seen from the Ent!
+  entLeafCorrect:
+  - A great sign of the Ent, keep looking around the woods for more evidence!
+  - That's a pretty convincing piece of Ent evidence!, can't wait to see more!
+  entLeafIncorrect:
+  - I think that's definetly Ent evidence, make sure to look close at what you post!
+  - Look at those veins! That's not an ordinary leaf! Look at the tags on the left
+    to see what it could be
+  entBranchCorrect:
+  - Looks like the Ent dropped another branch, great find!
+  - Another piece of Ent evidence! Keep looking for more in the woods!
+  - Those veins are pretty unmistakable as the Ent. Nice find!
+  entBranchIncorrect:
+  - I don't know about you but that's no normal branch, the veins shows it's from
+    the Ent!
+  - That branch is definitely connected to the Ent, look at the veins!
+  - Check the tags on the left, I think that's deinitely an Ent evidence!
+  roadkillROADKILLCorrect:
+  - Woah what is that thing?? Is that the unknown that's been leaving strange evidence??
+  - WHAT IS THAT?? Please tell me someone knows more about this thing!
+  - That's the mystery everyone's been talking about! I wonder what it is?
+  - Something about that picture just doesn't sit right with me... Do we have a new
+    creature here?
+  roadkillROADKILLIncorrect:
+  - I don't know what that is but it's not normal, I would list it as 'Unknown'!
+  - That's definitely not one of the cryptids we know. Try tagging it as 'Unknown'
+    next time!
+  roadkillSignCorrect:
+  - That's a strange photo, I've never seen anything leave blood on signs like that
+  - Why is there blood all the way up there? That's so weird
+  - Something must be pretty tall to leave blood up there...
+  roadkillSignIncorrect:
+  - I don't think any crypid we know can leave blood that high up, I would tag it
+    as 'Unknown'
+  - Something else is definitely out there, check the tags on the left to see what
+    to look for!
+  roadkillEyesCorrect:
+  - Those look like car headlights, was there no car there? That's strange
+  - I really hope those were just headlights...There's been reports of similar things
+    before
+  roadkillEyesIncorrect:
+  - Those look like car headlights, I think those were reported as 'Unknown' in the
+    tags on the left of the blog!
+  - I've heard reports about strange lights on the road. This looks like 'Unknown'
+    evidence!
+  roadkillBarkCorrect:
+  - I've never seen anything damage trees like that, there must be something else
+    out here
+  - Those scratches are HUGE. What could've made them?
+  - I've seen those marks before, but nobody knows what caused them!
+  roadkillBarkIncorrect:
+  - Neither of our criptids are known for damaging trees, try looking at the tags
+    on the left of the blog
+  - That's not Ent or Deer Man evidence, I'd tag it as 'Unknown'!
+  - Those scratches are too strange to belong to either known cryptid! Check the
+    tags on the left
+  fakePineconeEvidence:
+  - It's a pinecone.
+  - Congratulations, you found a pinecone.
+  - 'Breaking news: pinecones exist.'
+  - I've seen about a thousand of these on the ground.
+  fakeLeafEvidence:
+  - Looks similar to the Ent leaf but if you look closely there are no veins! This
+    is just a normal leaf
+  - That's just a regular leaf. Not everything in the woods is evidence!
+  - Looks like a normal leaf, check the tags on the left to see what you should be
+    looking for!
+  fakeBranchEvidence:
+  - This looks like a normal branch which doesn't need to be posted, the Ent has
+    similar branches but there are veins on those ones!
+  - Unless that branch starts moving, I don't think it's evidence.
+  - No veins on that one. Just a regular branch!
+  fakeBottleEvidence:
+  - Just looks like a normal bottle, I wish people didn't liter in these woods
+  - That's a bottle. Please pick up your trash!
+  - Not sure how a discarded bottle counts as cryptid evidence.
 --- !u!1 &2578010923257975970
 GameObject:
   m_ObjectHideFlags: 0
