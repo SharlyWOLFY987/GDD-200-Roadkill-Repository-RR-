@@ -45,6 +45,7 @@ public class EntBehavior : MonoBehaviour
     //Stuff for ent disengaging
     [SerializeField] private NavigationController Nav;
     private bool hasDespawned = false;
+    private bool hasAttacked;
 
     //Window Damage
     [SerializeField] private GameManager gameManager;
@@ -86,11 +87,12 @@ public class EntBehavior : MonoBehaviour
         {
             return;
         }
-        if (Nav.currentLocation != "roadside" && !hasDespawned)
+        if (Nav.currentLocation != "roadside" && !hasDespawned && hasAttacked)
         {
             DespawnEnt();
             hasDespawned = true;
             hasRan = false;
+            hasAttacked = false;
         }
 
         if (Nav.currentLocation == "roadside")
@@ -180,7 +182,7 @@ public class EntBehavior : MonoBehaviour
 
         if (isLookingAtPlayer)
         {
-
+            hasAttacked = true;
             Vector3 targetPosition = Player.position;
             targetPosition.y = transform.position.y;
 
@@ -257,7 +259,7 @@ public class EntBehavior : MonoBehaviour
     {
         isIdle = true;
         isMoving = false;
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(7);
         isIdle = false;
         isMoving = true;
     }
