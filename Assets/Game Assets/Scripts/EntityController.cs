@@ -231,17 +231,17 @@ public class EntityController : MonoBehaviour
 
         if (distance >= midRingNum && distance <= farRingNum)
         {
-            //Debug.Log("Far Ring");
+            Debug.Log("Far Ring");
             sortingLayerScript.SetSortingLayer(sortingLayerScript.farRing);
         }
         if(distance > closeRingNum && distance < midRingNum)
         {
-            //Debug.Log("Mid Ring");
+            Debug.Log("Mid Ring");
             sortingLayerScript.SetSortingLayer(sortingLayerScript.midRing);
         }
         if (distance <= closeRingNum)
         {
-            //Debug.Log("Close Ring");
+            Debug.Log("Close Ring");
             sortingLayerScript.SetSortingLayer(sortingLayerScript.closeRing);
         }
     }
