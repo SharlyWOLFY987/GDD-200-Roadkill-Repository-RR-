@@ -84,7 +84,7 @@ public class BlogPostClass : MonoBehaviour
             //Debug.Log("Roadkill time!");
             //maxEngagement/=2; // testing line
             StartCoroutine(EvaluatePostAccuracy("roadkill"));
-            postComment.ShowComment(true, entityInPhoto); // - Alana
+            postComment.ShowComment(evidencePhoto, thisCryptidTag); // - Alana
         }
         else if(String.Equals(entityInPhoto, postTagForComparison, StringComparison.Ordinal))
         {
@@ -101,12 +101,12 @@ public class BlogPostClass : MonoBehaviour
                 //Debug.Log("You proved The Ent!");
             }
             //Debug.Log("Post is correctly tagged!");
-            postComment.ShowComment(true, entityInPhoto); // - Alana
+            postComment.ShowComment(evidencePhoto, thisCryptidTag); // - Alana
             StartCoroutine(EvaluatePostAccuracy("correct"));
         }else if(!String.Equals(entityInPhoto, postTagForComparison, StringComparison.Ordinal))
         {
             //Debug.Log("Post is incorrectly tagged!");
-            postComment.ShowComment(false, entityInPhoto); // - Alana
+            postComment.ShowComment(evidencePhoto, thisCryptidTag); // - Alana
             StartCoroutine(EvaluatePostAccuracy("incorrect"));
         }
         
