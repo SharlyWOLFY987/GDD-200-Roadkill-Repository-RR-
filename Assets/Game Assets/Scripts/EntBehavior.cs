@@ -218,7 +218,7 @@ public class EntBehavior : MonoBehaviour
             return;
 
         Quaternion targetRotation =
-            Quaternion.LookRotation(direction) * Quaternion.Euler(0f, 180f, 0f);
+            Quaternion.LookRotation(direction); //* Quaternion.Euler(0f, 180f, 0f);
 
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
