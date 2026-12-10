@@ -272,7 +272,7 @@ public class CameraController : MonoBehaviour
 
     void FreeLook()
     {
-        if(horizontalAngle == -lookingHorizontalAngle || horizontalAngle == lookingHorizontalAngle || horizontalAngle == 0f)
+        if((horizontalAngle == -lookingHorizontalAngle || horizontalAngle == lookingHorizontalAngle || horizontalAngle == 0f || horizontalAngle == 30f) && transform.position == Original.position)
         {
             if(isZoomingIn == false)
             {
