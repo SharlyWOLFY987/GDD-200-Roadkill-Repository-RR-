@@ -2,7 +2,6 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Assemblies;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 using static UnityEngine.LowLevelPhysics2D.PhysicsLayers;
 
 public class EntBehavior : MonoBehaviour

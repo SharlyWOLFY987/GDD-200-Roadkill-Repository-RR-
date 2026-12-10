@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class RestartButton : MonoBehaviour
 {
+    void Start(){
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
    
     public void restartGameFromTimeOutScene()
     {
